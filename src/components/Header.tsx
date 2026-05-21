@@ -89,12 +89,13 @@ export default function Header() {
             )}
           </div>
 
-          <a
-            href="#nosotros"
+          <Link
+            to="/faq"
             className="text-sm tracking-wide text-white/80 hover:text-white transition-colors"
+            activeProps={{ className: "text-[#C9A646]" }}
           >
-            Nosotros
-          </a>
+            Preguntas Frecuentes
+          </Link>
           <a
             href="#contacto"
             className="text-sm tracking-wide text-white/80 hover:text-white transition-colors"
