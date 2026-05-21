@@ -13,6 +13,7 @@ import { Route as ServiciosNotarialesRouteImport } from './routes/servicios-nota
 import { Route as ServiciosJuridicosRouteImport } from './routes/servicios-juridicos'
 import { Route as ServiciosContablesRouteImport } from './routes/servicios-contables'
 import { Route as InversionesInmobiliariasRouteImport } from './routes/inversiones-inmobiliarias'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as DocumentacionPersonalRouteImport } from './routes/documentacion-personal'
 import { Route as DocumentacionEmpresarialRouteImport } from './routes/documentacion-empresarial'
 import { Route as IndexRouteImport } from './routes/index'
@@ -38,6 +39,11 @@ const InversionesInmobiliariasRoute =
     path: '/inversiones-inmobiliarias',
     getParentRoute: () => rootRouteImport,
   } as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocumentacionPersonalRoute = DocumentacionPersonalRouteImport.update({
   id: '/documentacion-personal',
   path: '/documentacion-personal',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/documentacion-empresarial': typeof DocumentacionEmpresarialRoute
   '/documentacion-personal': typeof DocumentacionPersonalRoute
+  '/faq': typeof FaqRoute
   '/inversiones-inmobiliarias': typeof InversionesInmobiliariasRoute
   '/servicios-contables': typeof ServiciosContablesRoute
   '/servicios-juridicos': typeof ServiciosJuridicosRoute
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/documentacion-empresarial': typeof DocumentacionEmpresarialRoute
   '/documentacion-personal': typeof DocumentacionPersonalRoute
+  '/faq': typeof FaqRoute
   '/inversiones-inmobiliarias': typeof InversionesInmobiliariasRoute
   '/servicios-contables': typeof ServiciosContablesRoute
   '/servicios-juridicos': typeof ServiciosJuridicosRoute
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/documentacion-empresarial': typeof DocumentacionEmpresarialRoute
   '/documentacion-personal': typeof DocumentacionPersonalRoute
+  '/faq': typeof FaqRoute
   '/inversiones-inmobiliarias': typeof InversionesInmobiliariasRoute
   '/servicios-contables': typeof ServiciosContablesRoute
   '/servicios-juridicos': typeof ServiciosJuridicosRoute
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/'
     | '/documentacion-empresarial'
     | '/documentacion-personal'
+    | '/faq'
     | '/inversiones-inmobiliarias'
     | '/servicios-contables'
     | '/servicios-juridicos'
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/'
     | '/documentacion-empresarial'
     | '/documentacion-personal'
+    | '/faq'
     | '/inversiones-inmobiliarias'
     | '/servicios-contables'
     | '/servicios-juridicos'
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/'
     | '/documentacion-empresarial'
     | '/documentacion-personal'
+    | '/faq'
     | '/inversiones-inmobiliarias'
     | '/servicios-contables'
     | '/servicios-juridicos'
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DocumentacionEmpresarialRoute: typeof DocumentacionEmpresarialRoute
   DocumentacionPersonalRoute: typeof DocumentacionPersonalRoute
+  FaqRoute: typeof FaqRoute
   InversionesInmobiliariasRoute: typeof InversionesInmobiliariasRoute
   ServiciosContablesRoute: typeof ServiciosContablesRoute
   ServiciosJuridicosRoute: typeof ServiciosJuridicosRoute
@@ -153,6 +166,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InversionesInmobiliariasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/documentacion-personal': {
       id: '/documentacion-personal'
       path: '/documentacion-personal'
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DocumentacionEmpresarialRoute: DocumentacionEmpresarialRoute,
   DocumentacionPersonalRoute: DocumentacionPersonalRoute,
+  FaqRoute: FaqRoute,
   InversionesInmobiliariasRoute: InversionesInmobiliariasRoute,
   ServiciosContablesRoute: ServiciosContablesRoute,
   ServiciosJuridicosRoute: ServiciosJuridicosRoute,
