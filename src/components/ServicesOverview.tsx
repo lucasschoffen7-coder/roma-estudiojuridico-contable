@@ -76,15 +76,15 @@ export default function ServicesOverview() {
         transition={{ duration: 0.8 }}
         className="text-center max-w-3xl mx-auto mb-16"
       >
-        <p className="text-[#C9A646] tracking-[0.25em] text-xs uppercase mb-5">
-          Servicios Profesionales
+        <p className="text-[#C9A646] tracking-[0.28em] text-xs uppercase mb-5">
+          Áreas de práctica
         </p>
-        <h2 className="text-white font-serif text-4xl md:text-6xl tracking-tight mb-5">
+        <h2 className="text-white font-serif text-4xl md:text-6xl tracking-tight mb-5 leading-[1.05]">
           Servicios profesionales
         </h2>
         <p className="text-gray-400 text-base md:text-lg leading-relaxed">
-          Soluciones integrales para personas, empresas, trámites e
-          inversiones.
+          Soluciones integrales jurídicas, contables y notariales para
+          personas, empresas, trámites e inversiones en Paraguay.
         </p>
       </motion.header>
 
