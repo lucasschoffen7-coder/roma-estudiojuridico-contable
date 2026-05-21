@@ -17,8 +17,8 @@ function ServiceCard({
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.8, ease: "easeOut", delay }}
-      whileHover={{ y: -6 }}
+      transition={{ duration: 0.7, ease: "easeOut", delay }}
+      whileHover={{ y: -6, scale: 1.01 }}
       className="relative flex flex-col justify-start items-start w-full max-w-[360px] group mx-auto"
     >
       <div
