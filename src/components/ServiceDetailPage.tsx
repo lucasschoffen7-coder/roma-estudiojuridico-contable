@@ -30,6 +30,13 @@ export default function ServiceDetailPage({ service }: { service: ServiceData })
           }}
           aria-hidden="true"
         />
+        <div
+          className="absolute right-[-60px] top-1/2 -translate-y-1/2 text-[#C9A646]/[0.06] pointer-events-none hidden md:block"
+          aria-hidden="true"
+        >
+          <Icon size={420} strokeWidth={1} />
+        </div>
+
 
         <div className="relative max-w-6xl mx-auto">
           <motion.div
