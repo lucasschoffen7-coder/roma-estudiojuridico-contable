@@ -185,27 +185,10 @@ function Index() {
             </motion.div>
           </div>
 
-          {/* SERVICE CARDS */}
-          <div
-            id="servicios"
-            className="mt-20 md:mt-28 grid grid-cols-1 md:grid-cols-3 gap-6"
-          >
-            {services.map((s, i) => (
-              <motion.div
-                key={s.title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.7 + i * 0.15 }}
-                className="group relative rounded-2xl border border-[#C9A646]/30 bg-[#0D1B2A]/40 backdrop-blur-md p-7 hover:border-[#C9A646]/70 hover:bg-[#0D1B2A]/55 transition-all hover:-translate-y-1"
-              >
-                <s.icon className="text-[#C9A646] mb-5" size={32} strokeWidth={1.4} />
-                <h3 className="font-serif text-2xl text-white mb-3">{s.title}</h3>
-                <p className="text-sm text-white/75 leading-relaxed">{s.desc}</p>
-              </motion.div>
-            ))}
-          </div>
         </div>
       </section>
+
+      <ServicesSection />
 
       {/* CONTACT placeholder anchor */}
       <section id="contacto" className="py-20 text-center border-t border-white/10">
