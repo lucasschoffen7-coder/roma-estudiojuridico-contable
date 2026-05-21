@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Menu, X, MessageCircle, Scale, Calculator, FileText } from "lucide-react";
+import { Menu, X, MessageCircle } from "lucide-react";
+import ServicesSection from "@/components/ServicesSection";
 
 export const Route = createFileRoute("/")({
   component: Index,
