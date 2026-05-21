@@ -9,8 +9,46 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ServiciosNotarialesRouteImport } from './routes/servicios-notariales'
+import { Route as ServiciosJuridicosRouteImport } from './routes/servicios-juridicos'
+import { Route as ServiciosContablesRouteImport } from './routes/servicios-contables'
+import { Route as InversionesInmobiliariasRouteImport } from './routes/inversiones-inmobiliarias'
+import { Route as DocumentacionPersonalRouteImport } from './routes/documentacion-personal'
+import { Route as DocumentacionEmpresarialRouteImport } from './routes/documentacion-empresarial'
 import { Route as IndexRouteImport } from './routes/index'
 
+const ServiciosNotarialesRoute = ServiciosNotarialesRouteImport.update({
+  id: '/servicios-notariales',
+  path: '/servicios-notariales',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiciosJuridicosRoute = ServiciosJuridicosRouteImport.update({
+  id: '/servicios-juridicos',
+  path: '/servicios-juridicos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiciosContablesRoute = ServiciosContablesRouteImport.update({
+  id: '/servicios-contables',
+  path: '/servicios-contables',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InversionesInmobiliariasRoute =
+  InversionesInmobiliariasRouteImport.update({
+    id: '/inversiones-inmobiliarias',
+    path: '/inversiones-inmobiliarias',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DocumentacionPersonalRoute = DocumentacionPersonalRouteImport.update({
+  id: '/documentacion-personal',
+  path: '/documentacion-personal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentacionEmpresarialRoute =
+  DocumentacionEmpresarialRouteImport.update({
+    id: '/documentacion-empresarial',
+    path: '/documentacion-empresarial',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +57,116 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/documentacion-empresarial': typeof DocumentacionEmpresarialRoute
+  '/documentacion-personal': typeof DocumentacionPersonalRoute
+  '/inversiones-inmobiliarias': typeof InversionesInmobiliariasRoute
+  '/servicios-contables': typeof ServiciosContablesRoute
+  '/servicios-juridicos': typeof ServiciosJuridicosRoute
+  '/servicios-notariales': typeof ServiciosNotarialesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/documentacion-empresarial': typeof DocumentacionEmpresarialRoute
+  '/documentacion-personal': typeof DocumentacionPersonalRoute
+  '/inversiones-inmobiliarias': typeof InversionesInmobiliariasRoute
+  '/servicios-contables': typeof ServiciosContablesRoute
+  '/servicios-juridicos': typeof ServiciosJuridicosRoute
+  '/servicios-notariales': typeof ServiciosNotarialesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/documentacion-empresarial': typeof DocumentacionEmpresarialRoute
+  '/documentacion-personal': typeof DocumentacionPersonalRoute
+  '/inversiones-inmobiliarias': typeof InversionesInmobiliariasRoute
+  '/servicios-contables': typeof ServiciosContablesRoute
+  '/servicios-juridicos': typeof ServiciosJuridicosRoute
+  '/servicios-notariales': typeof ServiciosNotarialesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/documentacion-empresarial'
+    | '/documentacion-personal'
+    | '/inversiones-inmobiliarias'
+    | '/servicios-contables'
+    | '/servicios-juridicos'
+    | '/servicios-notariales'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/documentacion-empresarial'
+    | '/documentacion-personal'
+    | '/inversiones-inmobiliarias'
+    | '/servicios-contables'
+    | '/servicios-juridicos'
+    | '/servicios-notariales'
+  id:
+    | '__root__'
+    | '/'
+    | '/documentacion-empresarial'
+    | '/documentacion-personal'
+    | '/inversiones-inmobiliarias'
+    | '/servicios-contables'
+    | '/servicios-juridicos'
+    | '/servicios-notariales'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DocumentacionEmpresarialRoute: typeof DocumentacionEmpresarialRoute
+  DocumentacionPersonalRoute: typeof DocumentacionPersonalRoute
+  InversionesInmobiliariasRoute: typeof InversionesInmobiliariasRoute
+  ServiciosContablesRoute: typeof ServiciosContablesRoute
+  ServiciosJuridicosRoute: typeof ServiciosJuridicosRoute
+  ServiciosNotarialesRoute: typeof ServiciosNotarialesRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/servicios-notariales': {
+      id: '/servicios-notariales'
+      path: '/servicios-notariales'
+      fullPath: '/servicios-notariales'
+      preLoaderRoute: typeof ServiciosNotarialesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios-juridicos': {
+      id: '/servicios-juridicos'
+      path: '/servicios-juridicos'
+      fullPath: '/servicios-juridicos'
+      preLoaderRoute: typeof ServiciosJuridicosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios-contables': {
+      id: '/servicios-contables'
+      path: '/servicios-contables'
+      fullPath: '/servicios-contables'
+      preLoaderRoute: typeof ServiciosContablesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inversiones-inmobiliarias': {
+      id: '/inversiones-inmobiliarias'
+      path: '/inversiones-inmobiliarias'
+      fullPath: '/inversiones-inmobiliarias'
+      preLoaderRoute: typeof InversionesInmobiliariasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documentacion-personal': {
+      id: '/documentacion-personal'
+      path: '/documentacion-personal'
+      fullPath: '/documentacion-personal'
+      preLoaderRoute: typeof DocumentacionPersonalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documentacion-empresarial': {
+      id: '/documentacion-empresarial'
+      path: '/documentacion-empresarial'
+      fullPath: '/documentacion-empresarial'
+      preLoaderRoute: typeof DocumentacionEmpresarialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +179,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DocumentacionEmpresarialRoute: DocumentacionEmpresarialRoute,
+  DocumentacionPersonalRoute: DocumentacionPersonalRoute,
+  InversionesInmobiliariasRoute: InversionesInmobiliariasRoute,
+  ServiciosContablesRoute: ServiciosContablesRoute,
+  ServiciosJuridicosRoute: ServiciosJuridicosRoute,
+  ServiciosNotarialesRoute: ServiciosNotarialesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

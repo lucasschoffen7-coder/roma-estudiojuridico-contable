@@ -1,17 +1,13 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Menu, X, ChevronDown } from "lucide-react";
+import { services } from "@/lib/services-data";
 
 const WHATSAPP = "https://wa.me/595983826773";
 
-const links = [
-  { label: "Inicio", href: "#inicio" },
-  { label: "Servicios", href: "#servicios" },
-  { label: "Nosotros", href: "#nosotros" },
-  { label: "Contacto", href: "#contacto" },
-];
-
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -25,29 +21,87 @@ export default function Header() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-[#0A0A0B]/85 backdrop-blur-md border-b border-white/5"
-          : "bg-transparent"
+          ? "bg-[#0A0A0B]/90 backdrop-blur-md border-b border-white/5"
+          : "bg-gradient-to-b from-[#0A0A0B]/60 to-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#inicio" className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3">
           <img
             src="/assets/roma-logo.png"
             alt="ROMA Estudio Jurídico-Contable"
             className="h-12 w-auto brightness-0 invert"
           />
-        </a>
+        </Link>
 
         <nav className="hidden lg:flex items-center gap-10">
-          {links.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              className="relative text-sm tracking-wide text-white/80 hover:text-white transition-colors after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-[#C9A646] hover:after:w-full after:transition-all"
+          <Link
+            to="/"
+            className="text-sm tracking-wide text-white/80 hover:text-white transition-colors"
+            activeProps={{ className: "text-[#C9A646]" }}
+            activeOptions={{ exact: true }}
+          >
+            Inicio
+          </Link>
+
+          <div
+            className="relative"
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
+          >
+            <button
+              type="button"
+              className="flex items-center gap-1 text-sm tracking-wide text-white/80 hover:text-white transition-colors"
             >
-              {l.label}
-            </a>
-          ))}
+              Servicios
+              <ChevronDown
+                size={14}
+                className={`transition-transform ${
+                  servicesOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+            {servicesOpen && (
+              <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-80">
+                <div className="rounded-2xl bg-[#0D1B2A] border border-white/10 shadow-2xl shadow-black/40 overflow-hidden">
+                  {services.map((s) => (
+                    <Link
+                      key={s.slug}
+                      to={s.path}
+                      className="flex items-start gap-3 px-5 py-3 hover:bg-white/5 transition-colors group"
+                      onClick={() => setServicesOpen(false)}
+                    >
+                      <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-[#C9A646]/10 text-[#C9A646] border border-[#C9A646]/20 shrink-0">
+                        <s.icon size={16} strokeWidth={2.2} />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-white text-sm font-medium leading-tight">
+                          {s.title}
+                        </p>
+                        <p className="text-white/50 text-xs mt-0.5 line-clamp-1">
+                          Ver detalle
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <a
+            href="#nosotros"
+            className="text-sm tracking-wide text-white/80 hover:text-white transition-colors"
+          >
+            Nosotros
+          </a>
+          <a
+            href="#contacto"
+            className="text-sm tracking-wide text-white/80 hover:text-white transition-colors"
+          >
+            Contacto
+          </a>
+
           <a
             href={WHATSAPP}
             target="_blank"
@@ -68,22 +122,50 @@ export default function Header() {
       </div>
 
       {open && (
-        <div className="lg:hidden bg-[#0A0A0B]/95 backdrop-blur border-t border-white/10 px-6 py-6 space-y-4">
-          {links.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="block text-white/80 hover:text-[#C9A646]"
-            >
-              {l.label}
-            </a>
-          ))}
+        <div className="lg:hidden bg-[#0A0A0B]/95 backdrop-blur border-t border-white/10 px-6 py-6 space-y-3 max-h-[80vh] overflow-y-auto">
+          <Link
+            to="/"
+            onClick={() => setOpen(false)}
+            className="block text-white/85 hover:text-[#C9A646] py-1"
+          >
+            Inicio
+          </Link>
+          <div className="pt-2">
+            <p className="text-[#C9A646] text-xs uppercase tracking-[0.2em] mb-2">
+              Servicios
+            </p>
+            <div className="space-y-1 pl-1">
+              {services.map((s) => (
+                <Link
+                  key={s.slug}
+                  to={s.path}
+                  onClick={() => setOpen(false)}
+                  className="block text-white/75 hover:text-[#C9A646] py-1.5 text-[15px]"
+                >
+                  {s.title}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <a
+            href="#nosotros"
+            onClick={() => setOpen(false)}
+            className="block text-white/85 hover:text-[#C9A646] py-1"
+          >
+            Nosotros
+          </a>
+          <a
+            href="#contacto"
+            onClick={() => setOpen(false)}
+            className="block text-white/85 hover:text-[#C9A646] py-1"
+          >
+            Contacto
+          </a>
           <a
             href={WHATSAPP}
             target="_blank"
             rel="noreferrer"
-            className="inline-block text-sm px-5 py-2.5 rounded-full bg-[#C9A646] text-[#0D1B2A] font-medium"
+            className="inline-block text-sm px-5 py-2.5 rounded-full bg-[#C9A646] text-[#0D1B2A] font-medium mt-2"
           >
             Consultar por WhatsApp
           </a>
