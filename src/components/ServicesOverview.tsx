@@ -1,32 +1,17 @@
 import { motion } from "framer-motion";
-import {
-  Calculator,
-  Scale,
-  FileSignature,
-  IdCard,
-  BriefcaseBusiness,
-  Building2,
-  ArrowRight,
-  type LucideIcon,
-} from "lucide-react";
-
-interface ServiceCardProps {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-  gradient: string;
-  href: string;
-  delay: number;
-}
+import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { services, type ServiceData } from "@/lib/services-data";
 
 function ServiceCard({
-  title,
-  description,
-  icon: Icon,
-  gradient,
-  href,
+  service,
   delay,
-}: ServiceCardProps) {
+}: {
+  service: ServiceData;
+  delay: number;
+}) {
+  const { title, shortDescription, icon: Icon, gradient, path } = service;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -58,12 +43,12 @@ function ServiceCard({
               {title}
             </h3>
             <p className="text-gray-400 text-[14px] leading-[1.6]">
-              {description}
+              {shortDescription}
             </p>
           </div>
 
-          <a
-            href={href}
+          <Link
+            to={path}
             className="inline-flex items-center gap-2 self-start text-[#C9A646] text-sm font-medium px-4 py-2 rounded-full border border-[#C9A646]/40 hover:bg-[#C9A646] hover:text-[#0D1B2A] transition-colors"
           >
             Ver más
@@ -71,69 +56,12 @@ function ServiceCard({
               size={16}
               className="transition-transform duration-300 group-hover:translate-x-1"
             />
-          </a>
+          </Link>
         </div>
       </div>
     </motion.div>
   );
 }
-
-const services: ServiceCardProps[] = [
-  {
-    title: "Servicios Contables",
-    icon: Calculator,
-    delay: 0.05,
-    href: "#contables",
-    gradient: "linear-gradient(137deg, #C9A646 0%, #F5D77A 45%, #8A6A1F 100%)",
-    description:
-      "Gestión contable, planificación fiscal y organización financiera para empresas y emprendedores.",
-  },
-  {
-    title: "Servicios Jurídicos",
-    icon: Scale,
-    delay: 0.1,
-    href: "#juridicos",
-    gradient: "linear-gradient(137deg, #FFFFFF 0%, #D6D6D6 45%, #8F8F8F 100%)",
-    description:
-      "Asesoramiento legal preventivo y estratégico para proteger tus derechos e intereses.",
-  },
-  {
-    title: "Servicios Notariales",
-    icon: FileSignature,
-    delay: 0.15,
-    href: "#notariales",
-    gradient: "linear-gradient(137deg, #B8860B 0%, #FFD700 45%, #C9A646 100%)",
-    description:
-      "Redacción, protocolización y certificación de documentos con seguridad jurídica.",
-  },
-  {
-    title: "Documentación Personal",
-    icon: IdCard,
-    delay: 0.2,
-    href: "#documentacion-personal",
-    gradient: "linear-gradient(137deg, #1E3A5F 0%, #7DD3FC 45%, #0EA5E9 100%)",
-    description:
-      "Asistencia en trámites personales para residentes, extranjeros y ciudadanos.",
-  },
-  {
-    title: "Documentación Empresarial",
-    icon: BriefcaseBusiness,
-    delay: 0.25,
-    href: "#documentacion-empresarial",
-    gradient: "linear-gradient(137deg, #0F2F2E 0%, #4ADE80 45%, #C9A646 100%)",
-    description:
-      "Organización documental, regularización y cumplimiento normativo para empresas.",
-  },
-  {
-    title: "Asesoría para Inversiones Inmobiliarias",
-    icon: Building2,
-    delay: 0.3,
-    href: "#inversiones",
-    gradient: "linear-gradient(137deg, #3B2F2F 0%, #C9A646 45%, #EFB810 100%)",
-    description:
-      "Análisis jurídico y documental para operaciones inmobiliarias seguras.",
-  },
-];
 
 export default function ServicesOverview() {
   return (
@@ -161,8 +89,8 @@ export default function ServicesOverview() {
       </motion.header>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-7xl mx-auto">
-        {services.map((s) => (
-          <ServiceCard key={s.title} {...s} />
+        {services.map((s, i) => (
+          <ServiceCard key={s.slug} service={s} delay={i * 0.05} />
         ))}
       </div>
     </section>
