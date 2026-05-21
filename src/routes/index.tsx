@@ -37,23 +37,6 @@ const navLinks = [
   { label: "Contacto", href: "#contacto" },
 ];
 
-const services = [
-  {
-    icon: Calculator,
-    title: "Servicios Contables",
-    desc: "Organización financiera, cumplimiento tributario y control contable para empresas y emprendedores.",
-  },
-  {
-    icon: Scale,
-    title: "Servicios Jurídicos",
-    desc: "Asesoramiento legal preventivo, estratégico y personalizado para proteger tus intereses.",
-  },
-  {
-    icon: FileText,
-    title: "Documentación Personal",
-    desc: "Asistencia clara y profesional en trámites personales para residentes y extranjeros.",
-  },
-];
 
 function Index() {
   const [open, setOpen] = useState(false);
