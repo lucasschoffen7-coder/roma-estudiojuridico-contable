@@ -16,6 +16,7 @@ import { Route as InversionesInmobiliariasRouteImport } from './routes/inversion
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as DocumentacionPersonalRouteImport } from './routes/documentacion-personal'
 import { Route as DocumentacionEmpresarialRouteImport } from './routes/documentacion-empresarial'
+import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as IndexRouteImport } from './routes/index'
 
 const ServiciosNotarialesRoute = ServiciosNotarialesRouteImport.update({
@@ -55,6 +56,11 @@ const DocumentacionEmpresarialRoute =
     path: '/documentacion-empresarial',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -63,6 +69,7 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contacto': typeof ContactoRoute
   '/documentacion-empresarial': typeof DocumentacionEmpresarialRoute
   '/documentacion-personal': typeof DocumentacionPersonalRoute
   '/faq': typeof FaqRoute
@@ -73,6 +80,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contacto': typeof ContactoRoute
   '/documentacion-empresarial': typeof DocumentacionEmpresarialRoute
   '/documentacion-personal': typeof DocumentacionPersonalRoute
   '/faq': typeof FaqRoute
@@ -84,6 +92,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contacto': typeof ContactoRoute
   '/documentacion-empresarial': typeof DocumentacionEmpresarialRoute
   '/documentacion-personal': typeof DocumentacionPersonalRoute
   '/faq': typeof FaqRoute
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/contacto'
     | '/documentacion-empresarial'
     | '/documentacion-personal'
     | '/faq'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/contacto'
     | '/documentacion-empresarial'
     | '/documentacion-personal'
     | '/faq'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/contacto'
     | '/documentacion-empresarial'
     | '/documentacion-personal'
     | '/faq'
@@ -127,6 +139,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactoRoute: typeof ContactoRoute
   DocumentacionEmpresarialRoute: typeof DocumentacionEmpresarialRoute
   DocumentacionPersonalRoute: typeof DocumentacionPersonalRoute
   FaqRoute: typeof FaqRoute
@@ -187,6 +200,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocumentacionEmpresarialRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -199,6 +219,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactoRoute: ContactoRoute,
   DocumentacionEmpresarialRoute: DocumentacionEmpresarialRoute,
   DocumentacionPersonalRoute: DocumentacionPersonalRoute,
   FaqRoute: FaqRoute,
