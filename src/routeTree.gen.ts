@@ -14,6 +14,7 @@ import { Route as ServiciosJuridicosRouteImport } from './routes/servicios-jurid
 import { Route as ServiciosContablesRouteImport } from './routes/servicios-contables'
 import { Route as InversionesInmobiliariasRouteImport } from './routes/inversiones-inmobiliarias'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as EquipoRouteImport } from './routes/equipo'
 import { Route as DocumentacionPersonalRouteImport } from './routes/documentacion-personal'
 import { Route as DocumentacionEmpresarialRouteImport } from './routes/documentacion-empresarial'
 import { Route as ContactoRouteImport } from './routes/contacto'
@@ -45,6 +46,11 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EquipoRoute = EquipoRouteImport.update({
+  id: '/equipo',
+  path: '/equipo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocumentacionPersonalRoute = DocumentacionPersonalRouteImport.update({
   id: '/documentacion-personal',
   path: '/documentacion-personal',
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/contacto': typeof ContactoRoute
   '/documentacion-empresarial': typeof DocumentacionEmpresarialRoute
   '/documentacion-personal': typeof DocumentacionPersonalRoute
+  '/equipo': typeof EquipoRoute
   '/faq': typeof FaqRoute
   '/inversiones-inmobiliarias': typeof InversionesInmobiliariasRoute
   '/servicios-contables': typeof ServiciosContablesRoute
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/contacto': typeof ContactoRoute
   '/documentacion-empresarial': typeof DocumentacionEmpresarialRoute
   '/documentacion-personal': typeof DocumentacionPersonalRoute
+  '/equipo': typeof EquipoRoute
   '/faq': typeof FaqRoute
   '/inversiones-inmobiliarias': typeof InversionesInmobiliariasRoute
   '/servicios-contables': typeof ServiciosContablesRoute
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/contacto': typeof ContactoRoute
   '/documentacion-empresarial': typeof DocumentacionEmpresarialRoute
   '/documentacion-personal': typeof DocumentacionPersonalRoute
+  '/equipo': typeof EquipoRoute
   '/faq': typeof FaqRoute
   '/inversiones-inmobiliarias': typeof InversionesInmobiliariasRoute
   '/servicios-contables': typeof ServiciosContablesRoute
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/documentacion-empresarial'
     | '/documentacion-personal'
+    | '/equipo'
     | '/faq'
     | '/inversiones-inmobiliarias'
     | '/servicios-contables'
@@ -119,6 +129,7 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/documentacion-empresarial'
     | '/documentacion-personal'
+    | '/equipo'
     | '/faq'
     | '/inversiones-inmobiliarias'
     | '/servicios-contables'
@@ -130,6 +141,7 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/documentacion-empresarial'
     | '/documentacion-personal'
+    | '/equipo'
     | '/faq'
     | '/inversiones-inmobiliarias'
     | '/servicios-contables'
@@ -142,6 +154,7 @@ export interface RootRouteChildren {
   ContactoRoute: typeof ContactoRoute
   DocumentacionEmpresarialRoute: typeof DocumentacionEmpresarialRoute
   DocumentacionPersonalRoute: typeof DocumentacionPersonalRoute
+  EquipoRoute: typeof EquipoRoute
   FaqRoute: typeof FaqRoute
   InversionesInmobiliariasRoute: typeof InversionesInmobiliariasRoute
   ServiciosContablesRoute: typeof ServiciosContablesRoute
@@ -186,6 +199,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/equipo': {
+      id: '/equipo'
+      path: '/equipo'
+      fullPath: '/equipo'
+      preLoaderRoute: typeof EquipoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/documentacion-personal': {
       id: '/documentacion-personal'
       path: '/documentacion-personal'
@@ -222,6 +242,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactoRoute: ContactoRoute,
   DocumentacionEmpresarialRoute: DocumentacionEmpresarialRoute,
   DocumentacionPersonalRoute: DocumentacionPersonalRoute,
+  EquipoRoute: EquipoRoute,
   FaqRoute: FaqRoute,
   InversionesInmobiliariasRoute: InversionesInmobiliariasRoute,
   ServiciosContablesRoute: ServiciosContablesRoute,
@@ -231,3 +252,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
