@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import Hero from "@/components/Hero";
 import ServicesOverview from "@/components/ServicesOverview";
 import WhyChooseUs from "@/components/WhyChooseUs";
+import TeamSection from "@/components/TeamSection";
 import ContactSection from "@/components/ContactSection";
 
 export const Route = createFileRoute("/")({
