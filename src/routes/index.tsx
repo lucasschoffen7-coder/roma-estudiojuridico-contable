@@ -25,7 +25,7 @@ function Index() {
       <Hero />
       <ServicesOverview />
       <WhyChooseUs />
-      <TeamSection />
+      
       <ContactSection />
     </>
   );
