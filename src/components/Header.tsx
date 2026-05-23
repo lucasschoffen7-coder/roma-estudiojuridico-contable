@@ -157,6 +157,13 @@ export default function Header() {
             </div>
           </div>
           <Link
+            to="/equipo"
+            onClick={() => setOpen(false)}
+            className="block text-white/85 hover:text-[#C9A646] py-1"
+          >
+            Equipo
+          </Link>
+          <Link
             to="/faq"
             onClick={() => setOpen(false)}
             className="block text-white/85 hover:text-[#C9A646] py-1"
