@@ -30,8 +30,9 @@ export default function Header() {
           <img
             src="/assets/roma-logo.png"
             alt="ROMA Estudio Jurídico-Contable"
-            className="h-12 w-auto brightness-0 invert"
+            className="h-14 w-auto object-contain"
           />
+
         </Link>
 
         <nav className="hidden lg:flex items-center gap-10">
