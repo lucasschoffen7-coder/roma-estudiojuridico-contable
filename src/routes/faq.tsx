@@ -21,9 +21,29 @@ export const Route = createFileRoute("/faq")({
         content:
           "Consultas frecuentes sobre asesoría jurídica y contable en Paraguay.",
       },
+      { property: "og:url", content: "/faq" },
+    ],
+    links: [{ rel: "canonical", href: "/faq" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQS.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: f.answer,
+            },
+          })),
+        }),
+      },
     ],
   }),
 });
+
 
 const FAQS: FAQItem[] = [
   {
