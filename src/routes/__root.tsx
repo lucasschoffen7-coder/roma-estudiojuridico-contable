@@ -98,7 +98,47 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap",
       },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LegalService",
+          name: "ROMA Estudio Jurídico-Contable",
+          description:
+            "Asesoría integral jurídica, contable, notarial, documental e inmobiliaria en Paraguay.",
+          url: "/",
+          logo: "/assets/roma-logo.png",
+          telephone: ["+595983826773", "+595983226146", "+595983640031"],
+          email: "roma_estudiojuridico@hotmail.com",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Av. Santa Rosa de Lima",
+            addressLocality: "Santa Rosa del Monday",
+            addressRegion: "Alto Paraná",
+            addressCountry: "PY",
+          },
+          areaServed: { "@type": "Country", name: "Paraguay" },
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+              opens: "07:00",
+              closes: "17:30",
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: "Saturday",
+              opens: "07:00",
+              closes: "11:00",
+            },
+          ],
+          sameAs: ["https://wa.me/595983826773"],
+        }),
+      },
+    ],
   }),
+
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

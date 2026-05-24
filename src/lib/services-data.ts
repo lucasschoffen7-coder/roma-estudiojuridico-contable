@@ -368,3 +368,38 @@ export const services: ServiceData[] = [
 
 export const getServiceBySlug = (slug: string) =>
   services.find((s) => s.slug === slug);
+
+export const buildServiceJsonLd = (service: ServiceData) => [
+  {
+    type: "application/ld+json" as const,
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: service.title,
+      description: service.longSubtitle,
+      url: service.path,
+      provider: {
+        "@type": "LegalService",
+        name: "ROMA Estudio Jurídico-Contable",
+        url: "/",
+      },
+      areaServed: { "@type": "Country", name: "Paraguay" },
+    }),
+  },
+  {
+    type: "application/ld+json" as const,
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Inicio", item: "/" },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: service.title,
+          item: service.path,
+        },
+      ],
+    }),
+  },
+];
