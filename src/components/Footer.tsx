@@ -75,11 +75,13 @@ export default function Footer() {
 
             <div className="relative flex h-full flex-col">
               <div className="flex items-center gap-3">
-                <img
-                  src="/assets/roma-logo.png"
-                  alt="ROMA Estudio Jurídico-Contable"
-                  className="h-12 w-auto brightness-0 invert"
-                />
+                <div className="rounded-xl bg-white p-2">
+                  <img
+                    src="/assets/roma-logo.png"
+                    alt="ROMA Estudio Jurídico-Contable"
+                    className="h-16 w-auto object-contain"
+                  />
+                </div>
                 <div className="leading-tight">
                   <p className="font-serif text-2xl text-white tracking-tight">
                     ROMA
@@ -89,6 +91,7 @@ export default function Footer() {
                   </p>
                 </div>
               </div>
+
 
               <p className="mt-6 text-[14px] leading-relaxed text-[#A1A7AD]">
                 Asesoría jurídica y contable con enfoque estratégico, brindando
