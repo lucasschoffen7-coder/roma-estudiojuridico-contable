@@ -3,7 +3,6 @@ import Hero from "@/components/Hero";
 import ServicesOverview from "@/components/ServicesOverview";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import TestimonialsSection from "@/components/TestimonialsSection";
-import ContactSection from "@/components/ContactSection";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -26,7 +25,6 @@ function Index() {
       <ServicesOverview />
       <WhyChooseUs />
       <TestimonialsSection />
-      <ContactSection />
     </>
   );
 }
