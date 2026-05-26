@@ -24,13 +24,13 @@ function ServiceCard({
     >
       {/* Glow detrás de la tarjeta */}
       <div
-        className="absolute -inset-px rounded-[28px] opacity-40 blur-2xl pointer-events-none transition-opacity duration-500 group-hover:opacity-70"
+        className="absolute -inset-2 rounded-[32px] opacity-40 blur-2xl pointer-events-none transition-all duration-500 group-hover:opacity-100 group-hover:blur-3xl group-hover:-inset-3"
         style={{ background: gradient }}
         aria-hidden="true"
       />
 
       {/* Tarjeta */}
-      <div className="relative h-full rounded-[28px] bg-[#1A1A1C]/95 backdrop-blur-xl border border-white/[0.08] shadow-[0_20px_60px_-30px_rgba(0,0,0,0.8)] overflow-hidden transition-all duration-500 group-hover:border-[#C9A646]/40 group-hover:shadow-[0_30px_80px_-25px_rgba(201,166,70,0.25)]">
+      <div className="relative h-full rounded-[28px] bg-[#1A1A1C]/95 backdrop-blur-xl border border-white/[0.08] shadow-[0_20px_60px_-30px_rgba(0,0,0,0.8)] overflow-hidden transition-all duration-500 group-hover:border-[#C9A646]/70 group-hover:shadow-[0_40px_100px_-20px_rgba(201,166,70,0.55)] group-hover:bg-[#1F1F22]/95">
         {/* Línea dorada superior */}
         <div
           className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-[#C9A646]/60 to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-500"
