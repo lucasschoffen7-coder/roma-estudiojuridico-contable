@@ -37,6 +37,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.15 }}
+            style={{ fontFamily: '"Cormorant Garamond", ui-serif, Georgia, serif' }}
             className="font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.05] tracking-tight text-white"
           >
             Asesoría integral{" "}
