@@ -7,7 +7,7 @@ export default function FloatingWhatsApp() {
       target="_blank"
       rel="noreferrer"
       aria-label="Consultar por WhatsApp"
-      className="fixed bottom-6 right-6 z-50 h-14 w-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-xl shadow-black/30 hover:scale-110 transition-transform"
+      className="fixed bottom-4 right-4 z-50 h-14 w-14 rounded-full bg-whatsapp text-primary-foreground flex items-center justify-center shadow-soft hover:scale-110 transition-transform"
     >
       <MessageCircle size={26} />
     </a>

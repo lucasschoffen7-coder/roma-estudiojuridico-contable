@@ -51,17 +51,8 @@ export default function WhyChooseUs() {
   return (
     <section
       id="nosotros"
-      className="bg-[#0A0A0B] py-24 md:py-32 px-6 relative overflow-hidden"
+      className="bg-background py-24 md:py-32 px-6 relative overflow-hidden"
     >
-      <div
-        className="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full opacity-20 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, #C9A646 0%, transparent 70%)",
-          filter: "blur(80px)",
-        }}
-        aria-hidden="true"
-      />
 
       <div className="relative max-w-6xl mx-auto">
         <motion.div
@@ -71,13 +62,13 @@ export default function WhyChooseUs() {
           transition={{ duration: 0.8 }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <p className="text-[#C9A646] tracking-[0.25em] text-xs uppercase mb-5">
+          <p className="text-primary  text-xs uppercase mb-5">
             Nuestro compromiso
           </p>
-          <h2 className="font-serif text-white text-4xl md:text-6xl tracking-tight mb-6">
+          <h2 className="font-serif text-foreground text-4xl md:text-6xl  mb-6">
             ¿Por qué elegir ROMA?
           </h2>
-          <p className="text-white/70 text-base md:text-lg leading-relaxed">
+          <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
             Porque entendemos que detrás de cada trámite, empresa o inversión
             existen decisiones importantes. Nuestro compromiso es brindar
             respaldo profesional, claridad y seguridad en cada paso.
@@ -92,16 +83,16 @@ export default function WhyChooseUs() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.7, delay: i * 0.08 }}
-              whileHover={{ y: -6 }}
-              className="group rounded-3xl p-8 bg-[#1A1A1C]/80 border border-white/5 hover:border-[#C9A646]/40 transition-all"
+              whileHover={{ y: -2 }}
+              className="group rounded-lg p-8 bg-card border border-border hover:border-primary/40 transition-all"
             >
-              <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#C9A646]/10 text-[#C9A646] border border-[#C9A646]/20 mb-5 group-hover:bg-[#C9A646] group-hover:text-[#0D1B2A] transition-colors">
+              <div className="w-12 h-12 rounded-lg flex items-center justify-center bg-accent text-primary border border-primary/20 mb-5 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                 <r.icon size={24} strokeWidth={2.2} />
               </div>
-              <h3 className="text-white font-serif text-2xl tracking-tight mb-3">
+              <h3 className="text-foreground font-serif text-2xl  mb-3">
                 {r.title}
               </h3>
-              <p className="text-white/65 text-[15px] leading-relaxed">
+              <p className="text-muted-foreground text-[15px] leading-relaxed">
                 {r.description}
               </p>
             </motion.div>

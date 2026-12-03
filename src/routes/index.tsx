@@ -9,6 +9,10 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "ROMA – Estudio Jurídico-Contable en Paraguay" },
+      { property: "og:title", content: "ROMA – Estudio Jurídico-Contable en Paraguay" },
+      { property: "og:description", content: "Asesoría jurídica y contable con claridad y confianza para personas, empresas e inversionistas en Paraguay." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         name: "description",
         content:

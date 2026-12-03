@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
 import {
   MessageCircle,
   Phone,
@@ -91,27 +92,19 @@ export default function ContactSection() {
   return (
     <section
       id="contacto"
-      className="relative bg-[#0A0A0B] overflow-hidden"
+      className="relative bg-background overflow-hidden"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.35]"
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,166,70,0.10) 0%, transparent 60%)",
-        }}
-      />
 
       <div className="relative max-w-7xl mx-auto px-6 py-20 md:py-28">
         {/* Header */}
         <motion.div {...fadeUp} className="max-w-2xl">
-          <p className="text-[#C9A646] tracking-[0.28em] text-[11px] uppercase mb-5">
+          <p className="text-primary  text-[11px] uppercase mb-5">
             Contacto
           </p>
-          <h2 className="font-serif text-white text-4xl md:text-6xl tracking-tight leading-[1.05]">
+          <h1 className="font-serif text-foreground text-4xl md:text-6xl  leading-[1.05]">
             Estamos para orientarte
-          </h2>
-          <p className="mt-6 text-[#A1A7AD] text-base md:text-lg leading-relaxed">
+          </h1>
+          <p className="mt-6 text-muted-foreground text-base md:text-lg leading-relaxed">
             Contactanos para recibir asesoramiento jurídico, contable, notarial,
             documental o inmobiliario con atención profesional y personalizada.
           </p>
@@ -124,66 +117,58 @@ export default function ContactSection() {
             className="lg:col-span-5 flex flex-col gap-6"
           >
             {/* Premium info card */}
-            <div className="relative rounded-[32px] bg-[#101012] border border-white/10 p-8 md:p-10 overflow-hidden">
-              <div
-                aria-hidden
-                className="absolute -top-px left-8 right-8 h-px bg-gradient-to-r from-transparent via-[#C9A646]/60 to-transparent"
-              />
-              <div
-                aria-hidden
-                className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#C9A646]/10 blur-3xl"
-              />
+            <div className="relative overflow-hidden py-2 lg:pr-6">
 
-              <h3 className="relative font-serif text-white text-2xl md:text-3xl tracking-tight">
+              <h3 className="relative font-serif text-foreground text-2xl md:text-3xl ">
                 ROMA – Estudio Jurídico-Contable
               </h3>
-              <p className="relative mt-4 text-[#A1A7AD] text-[15px] leading-relaxed">
+              <p className="relative mt-4 text-muted-foreground text-[15px] leading-relaxed">
                 Brindamos atención profesional para personas, empresas e
                 inversores que buscan claridad, seguridad y respaldo en cada
                 decisión.
               </p>
 
               <div className="relative mt-7 flex flex-wrap gap-3">
-                <a
+                <Button asChild className="h-auto whitespace-normal group inline-flex items-center gap-2 rounded-md bg-primary text-primary-foreground px-5 py-3 text-sm font-semibold hover:bg-primary/90 transition-colors shadow-soft"><a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#C9A646] text-[#0D1B2A] px-5 py-3 text-sm font-semibold hover:bg-[#d8b75e] transition-colors shadow-lg shadow-[#C9A646]/10"
+                 
                 >
                   <MessageCircle size={16} strokeWidth={2.4} />
                   Consultar por WhatsApp
-                </a>
-                <a
+                </a></Button>
+                <Button asChild variant="outline" className="h-auto whitespace-normal group inline-flex items-center gap-2 rounded-md border border-border text-foreground px-5 py-3 text-sm font-medium hover:border-primary hover:text-primary transition-colors"><a
                   href={MAPS_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/15 text-white px-5 py-3 text-sm font-medium hover:border-[#C9A646] hover:text-[#C9A646] transition-colors"
+                 
                 >
                   <MapPinned size={16} strokeWidth={2.2} />
                   Ver ubicación
-                </a>
+                </a></Button>
               </div>
 
               {/* Info rows */}
-              <div className="relative mt-8 pt-8 border-t border-white/10 divide-y divide-white/5">
+              <div className="relative mt-8 pt-8 border-t border-border divide-y divide-border">
                 {infoRows.map((row) => {
                   const Inner = (
                     <div className="flex items-start gap-4 py-3.5 group">
-                      <div className="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center bg-[#C9A646]/10 text-[#C9A646] border border-[#C9A646]/20">
+                      <div className="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center bg-accent text-primary border border-primary/20">
                         <row.icon size={16} strokeWidth={2.2} />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[11px] uppercase tracking-[0.22em] text-white/40">
+                        <p className="text-[11px] uppercase  text-muted-foreground">
                           {row.label}
                         </p>
-                        <p className="mt-1 text-[14.5px] text-white/85 leading-relaxed break-words">
+                        <p className="mt-1 text-[14.5px] text-foreground leading-relaxed break-words">
                           {row.value}
                         </p>
                       </div>
                       {row.href && (
                         <ArrowUpRight
                           size={16}
-                          className="ml-auto mt-3 text-white/30 group-hover:text-[#C9A646] transition-colors"
+                          className="ml-auto mt-3 text-muted-foreground group-hover:text-primary transition-colors"
                         />
                       )}
                     </div>
@@ -211,7 +196,7 @@ export default function ContactSection() {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.9, ease: "easeOut" }}
-              className="relative rounded-[32px] overflow-hidden border border-white/10 shadow-2xl shadow-black/40"
+              className="relative rounded-lg overflow-hidden border border-border shadow-soft"
             >
               <img
                 src="/assets/roma-fachada.jpg"
@@ -221,35 +206,31 @@ export default function ContactSection() {
               />
               <div
                 aria-hidden
-                className="absolute inset-0 bg-gradient-to-t from-[#0A0A0B] via-[#0A0A0B]/40 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-image-shade/80 via-image-shade/10 to-transparent"
               />
               <div className="absolute inset-x-0 bottom-0 p-6">
-                <p className="text-[11px] uppercase tracking-[0.28em] text-[#C9A646]">
+                <p className="text-[11px] uppercase  text-primary">
                   Nuestra oficina
                 </p>
-                <p className="mt-1 font-serif text-white text-xl tracking-tight">
+                <p className="mt-1 font-serif text-on-image text-xl">
                   Av. Santa Rosa de Lima
                 </p>
               </div>
               <div
                 aria-hidden
-                className="absolute inset-0 ring-1 ring-inset ring-[#C9A646]/15 rounded-[32px] pointer-events-none"
+                className="absolute inset-0 ring-1 ring-inset ring-primary/15 rounded-lg pointer-events-none"
               />
             </motion.div>
           </motion.div>
 
           {/* Right column — Form */}
           <motion.div {...fadeUp} className="lg:col-span-7">
-            <div className="relative rounded-[32px] bg-white/[0.04] border border-white/10 backdrop-blur-xl p-8 md:p-10 shadow-2xl shadow-black/30">
-              <div
-                aria-hidden
-                className="absolute -top-px left-10 right-10 h-px bg-gradient-to-r from-transparent via-[#C9A646]/60 to-transparent"
-              />
+            <div className="relative rounded-lg bg-card border border-border backdrop-blur-xl p-5 sm:p-8 md:p-10 shadow-soft">
 
-              <h3 className="font-serif text-white text-2xl md:text-3xl tracking-tight">
+              <h3 className="font-serif text-foreground text-2xl md:text-3xl ">
                 Enviá tu consulta
               </h3>
-              <p className="mt-2 text-[#A1A7AD] text-sm md:text-[15px]">
+              <p className="mt-2 text-muted-foreground text-sm md:text-[15px]">
                 Completá tus datos y te responderemos a la brevedad.
               </p>
 
@@ -294,11 +275,11 @@ export default function ContactSection() {
                       }
                       className={`${inputClass} appearance-none pr-10 cursor-pointer`}
                     >
-                      <option value="" className="bg-[#0D1B2A]">
+                      <option value="" className="bg-secondary">
                         Seleccioná un servicio
                       </option>
                       {SERVICE_OPTIONS.map((s) => (
-                        <option key={s} value={s} className="bg-[#0D1B2A]">
+                        <option key={s} value={s} className="bg-secondary">
                           {s}
                         </option>
                       ))}
@@ -322,9 +303,9 @@ export default function ContactSection() {
                 </Field>
 
                 <div className="md:col-span-2 flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
-                  <button
+                  <Button
                     type="submit"
-                    className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#C9A646] text-[#0D1B2A] px-7 py-3.5 text-sm font-semibold hover:bg-[#d8b75e] transition-colors shadow-lg shadow-[#C9A646]/10"
+                    className="group inline-flex items-center justify-center gap-2 h-12 rounded-md bg-primary text-primary-foreground px-7 py-3.5 text-sm font-semibold hover:bg-primary/90 transition-colors shadow-soft"
                   >
                     Enviar consulta
                     <Send
@@ -332,17 +313,17 @@ export default function ContactSection() {
                       strokeWidth={2.4}
                       className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
-                  </button>
+                  </Button>
 
                   {sent && (
-                    <p className="inline-flex items-center gap-2 text-sm text-[#C9A646]">
+                    <p className="inline-flex items-center gap-2 text-sm text-primary">
                       <CheckCircle2 size={16} />
                       Gracias por contactarnos. Te responderemos a la brevedad.
                     </p>
                   )}
                 </div>
 
-                <p className="md:col-span-2 text-xs text-white/40 leading-relaxed">
+                <p className="md:col-span-2 text-xs text-muted-foreground leading-relaxed">
                   Al enviar, abrimos WhatsApp con tu mensaje para una respuesta
                   inmediata.
                 </p>
@@ -356,7 +337,7 @@ export default function ContactSection() {
 }
 
 const inputClass =
-  "w-full rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3.5 text-[15px] text-white placeholder:text-white/35 outline-none transition-all focus:border-[#C9A646] focus:bg-white/[0.06] focus:ring-2 focus:ring-[#C9A646]/20";
+  "w-full rounded-lg bg-card border border-border px-4 py-3.5 text-[15px] text-foreground placeholder:text-muted-foreground outline-none transition-all focus:border-primary focus:bg-card focus:ring-2 focus:ring-primary/20";
 
 function Field({
   label,
@@ -369,7 +350,7 @@ function Field({
 }) {
   return (
     <label className={`block ${className}`}>
-      <span className="block text-[11px] uppercase tracking-[0.22em] text-white/50 mb-2">
+      <span className="block text-[11px] uppercase  text-muted-foreground mb-2">
         {label}
       </span>
       {children}
@@ -382,7 +363,7 @@ function ChevronIcon() {
     <svg
       aria-hidden
       viewBox="0 0 20 20"
-      className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40"
+      className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground"
       fill="none"
       stroke="currentColor"
       strokeWidth="2"
