@@ -1,14 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import FAQAccordion, { type FAQItem } from "@/components/FAQAccordion";
-import { Button } from "@/components/ui/button";
 import { HelpCircle } from "lucide-react";
 
 export const Route = createFileRoute("/faq")({
   component: FAQPage,
   head: () => ({
     meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
       { title: "Preguntas Frecuentes — ROMA Estudio Jurídico-Contable" },
       {
         name: "description",
@@ -105,18 +102,18 @@ function FAQPage() {
   return (
     <section
       id="preguntas-frecuentes"
-      className="bg-secondary py-20 md:py-24 pt-32 md:pt-36"
+      className="bg-[#EDF1F3] py-20 md:py-24 pt-32 md:pt-36"
     >
       <div className="max-w-[1100px] w-full mx-auto px-5">
         <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-2 text-primary text-xs md:text-sm font-medium  uppercase mb-5">
+          <div className="inline-flex items-center gap-2 text-[#C9A646] text-xs md:text-sm font-medium tracking-[0.28em] uppercase mb-5">
             <HelpCircle size={16} />
             Preguntas Frecuentes
           </div>
-          <h1 className="font-serif text-foreground text-4xl md:text-5xl lg:text-[56px] leading-[1.1] font-medium">
+          <h1 className="font-serif text-[#0D1B2A] text-4xl md:text-5xl lg:text-[56px] leading-[1.1] font-medium">
             Resolvemos tus dudas antes de comenzar
           </h1>
-          <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-2xl mx-auto mt-5">
+          <p className="text-[#4B5563] text-base md:text-lg leading-relaxed max-w-2xl mx-auto mt-5">
             Conocé las consultas más frecuentes sobre nuestros servicios
             jurídicos, contables, notariales, documentales e inmobiliarios.
           </p>
@@ -124,21 +121,21 @@ function FAQPage() {
 
         <FAQAccordion items={FAQS} />
 
-        <div className="mt-16 bg-card border border-border rounded-lg px-8 py-10 text-center">
-          <h2 className="font-serif text-foreground text-2xl md:text-3xl font-medium">
+        <div className="mt-16 bg-white border border-[#E2E8F0] rounded-[20px] px-8 py-10 text-center">
+          <h2 className="font-serif text-[#0D1B2A] text-2xl md:text-3xl font-medium">
             ¿Tenés una consulta específica?
           </h2>
-          <p className="text-muted-foreground text-[15px] md:text-base mt-3 max-w-xl mx-auto">
+          <p className="text-[#4B5563] text-[15px] md:text-base mt-3 max-w-xl mx-auto">
             Contactanos y recibí orientación profesional según tu situación.
           </p>
-          <Button asChild className="mt-6 h-auto"><a
+          <a
             href="https://wa.me/595983826773"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center mt-6 bg-primary text-primary-foreground rounded-md px-8 py-4 font-medium hover:bg-primary/90 transition-colors"
+            className="inline-flex items-center justify-center mt-6 bg-[#C9A646] text-[#0D1B2A] rounded-full px-8 py-4 font-medium hover:bg-[#E0BD58] transition-colors"
           >
             Consultar por WhatsApp
-          </a></Button>
+          </a>
         </div>
       </div>
     </section>
