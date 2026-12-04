@@ -21,8 +21,8 @@ export default function Header() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-[#0A0A0B]/90 backdrop-blur-md border-b border-white/5"
-          : "bg-gradient-to-b from-[#0A0A0B]/60 to-transparent"
+          ? "bg-card/90 backdrop-blur-md border-b border-border/70 shadow-sm"
+          : "bg-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -30,16 +30,15 @@ export default function Header() {
           <img
             src="/assets/roma-logo.png"
             alt="ROMA Estudio Jurídico-Contable"
-            className="h-14 w-auto object-contain"
+            className="h-12 w-auto object-contain"
           />
-
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-10">
+        <nav className="hidden lg:flex items-center gap-2">
           <Link
             to="/"
-            className="text-sm tracking-wide text-white/80 hover:text-white transition-colors"
-            activeProps={{ className: "text-[#C9A646]" }}
+            className="px-4 py-2 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            activeProps={{ className: "bg-card/85 text-foreground shadow-xs" }}
             activeOptions={{ exact: true }}
           >
             Inicio
@@ -52,7 +51,7 @@ export default function Header() {
           >
             <button
               type="button"
-              className="flex items-center gap-1 text-sm tracking-wide text-white/80 hover:text-white transition-colors"
+              className="flex items-center gap-1 px-4 py-2 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
               Servicios
               <ChevronDown
@@ -64,22 +63,22 @@ export default function Header() {
             </button>
             {servicesOpen && (
               <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-80">
-                <div className="rounded-2xl bg-[#0D1B2A] border border-white/10 shadow-2xl shadow-black/40 overflow-hidden">
+                <div className="rounded-2xl bg-card border border-border shadow-xl shadow-foreground/10 overflow-hidden">
                   {services.map((s) => (
                     <Link
                       key={s.slug}
                       to={s.path}
-                      className="flex items-start gap-3 px-5 py-3 hover:bg-white/5 transition-colors group"
+                      className="flex items-start gap-3 px-5 py-3 hover:bg-background transition-colors group"
                       onClick={() => setServicesOpen(false)}
                     >
-                      <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-[#C9A646]/10 text-[#C9A646] border border-[#C9A646]/20 shrink-0">
+                      <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-primary/10 text-primary border border-primary/20 shrink-0">
                         <s.icon size={16} strokeWidth={2.2} />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-white text-sm font-medium leading-tight">
+                        <p className="text-foreground text-sm font-medium leading-tight">
                           {s.title}
                         </p>
-                        <p className="text-white/50 text-xs mt-0.5 line-clamp-1">
+                        <p className="text-muted-foreground text-xs mt-0.5 line-clamp-1">
                           Ver detalle
                         </p>
                       </div>
@@ -91,39 +90,34 @@ export default function Header() {
           </div>
 
           <Link
-            to="/equipo"
-            className="text-sm tracking-wide text-white/80 hover:text-white transition-colors"
-            activeProps={{ className: "text-[#C9A646]" }}
-          >
-            Equipo
-          </Link>
-          <Link
             to="/faq"
-            className="text-sm tracking-wide text-white/80 hover:text-white transition-colors"
-            activeProps={{ className: "text-[#C9A646]" }}
+            className="px-4 py-2 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            activeProps={{ className: "bg-card/85 text-foreground shadow-xs" }}
           >
             Preguntas Frecuentes
           </Link>
           <Link
             to="/contacto"
-            className="text-sm tracking-wide text-white/80 hover:text-white transition-colors"
-            activeProps={{ className: "text-[#C9A646]" }}
+            className="px-4 py-2 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            activeProps={{ className: "bg-card/85 text-foreground shadow-xs" }}
           >
             Contacto
           </Link>
+        </nav>
 
+        <div className="hidden lg:block">
           <a
             href={WHATSAPP}
             target="_blank"
             rel="noreferrer"
-            className="text-sm px-5 py-2.5 rounded-full bg-[#C9A646] text-[#0D1B2A] font-medium hover:bg-[#d8b75e] transition-colors"
+            className="inline-flex items-center text-sm px-6 py-2.5 rounded-full bg-roma-dark text-primary-foreground font-medium hover:opacity-90 transition-opacity"
           >
             Consultar por WhatsApp
           </a>
-        </nav>
+        </div>
 
         <button
-          className="lg:hidden text-white"
+          className="lg:hidden text-foreground"
           onClick={() => setOpen(!open)}
           aria-label="Menú"
         >
@@ -132,16 +126,16 @@ export default function Header() {
       </div>
 
       {open && (
-        <div className="lg:hidden bg-[#0A0A0B]/95 backdrop-blur border-t border-white/10 px-6 py-6 space-y-3 max-h-[80vh] overflow-y-auto">
+        <div className="lg:hidden bg-card/95 backdrop-blur border-t border-border px-6 py-6 space-y-3 max-h-[80vh] overflow-y-auto">
           <Link
             to="/"
             onClick={() => setOpen(false)}
-            className="block text-white/85 hover:text-[#C9A646] py-1"
+            className="block text-foreground hover:text-primary py-1 font-medium"
           >
             Inicio
           </Link>
           <div className="pt-2">
-            <p className="text-[#C9A646] text-xs uppercase tracking-[0.2em] mb-2">
+            <p className="text-primary text-xs uppercase tracking-[0.2em] mb-2 font-semibold">
               Servicios
             </p>
             <div className="space-y-1 pl-1">
@@ -150,7 +144,7 @@ export default function Header() {
                   key={s.slug}
                   to={s.path}
                   onClick={() => setOpen(false)}
-                  className="block text-white/75 hover:text-[#C9A646] py-1.5 text-[15px]"
+                  className="block text-muted-foreground hover:text-primary py-1.5 text-[15px]"
                 >
                   {s.title}
                 </Link>
@@ -158,23 +152,16 @@ export default function Header() {
             </div>
           </div>
           <Link
-            to="/equipo"
-            onClick={() => setOpen(false)}
-            className="block text-white/85 hover:text-[#C9A646] py-1"
-          >
-            Equipo
-          </Link>
-          <Link
             to="/faq"
             onClick={() => setOpen(false)}
-            className="block text-white/85 hover:text-[#C9A646] py-1"
+            className="block text-foreground hover:text-primary py-1 font-medium"
           >
             Preguntas Frecuentes
           </Link>
           <Link
             to="/contacto"
             onClick={() => setOpen(false)}
-            className="block text-white/85 hover:text-[#C9A646] py-1"
+            className="block text-foreground hover:text-primary py-1 font-medium"
           >
             Contacto
           </Link>
@@ -182,7 +169,7 @@ export default function Header() {
             href={WHATSAPP}
             target="_blank"
             rel="noreferrer"
-            className="inline-block text-sm px-5 py-2.5 rounded-full bg-[#C9A646] text-[#0D1B2A] font-medium mt-2"
+            className="inline-block text-sm px-5 py-2.5 rounded-full bg-roma-dark text-primary-foreground font-medium mt-2"
           >
             Consultar por WhatsApp
           </a>
