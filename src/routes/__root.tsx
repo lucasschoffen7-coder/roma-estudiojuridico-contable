@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -51,7 +52,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           Ocurrió un error inesperado. Podés reintentar o volver al inicio.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
+          <Button
             onClick={() => {
               router.invalidate();
               reset();
@@ -59,7 +60,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
             className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90"
           >
             Reintentar
-          </button>
+          </Button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground hover:border-primary hover:text-primary"
@@ -92,8 +93,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:title", content: "ROMA – Estudio Jurídico-Contable en Paraguay" },
       { name: "twitter:description", content: "Asesoría integral jurídica y contable en Paraguay. Servicios contables, jurídicos, notariales, documentación e inversiones inmobiliarias." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/LQwcgWWNdiQgHr3tpVIe3qo4LNA3/social-images/social-1784225273032-LOGO_PROPAGANDA__(1).webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/LQwcgWWNdiQgHr3tpVIe3qo4LNA3/social-images/social-1784225273032-LOGO_PROPAGANDA__(1).webp" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

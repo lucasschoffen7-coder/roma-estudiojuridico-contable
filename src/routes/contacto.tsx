@@ -5,6 +5,8 @@ export const Route = createFileRoute("/contacto")({
   component: ContactoPage,
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Contacto — ROMA Estudio Jurídico-Contable" },
       {
         name: "description",

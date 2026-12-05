@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X, ChevronDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { services } from "@/lib/services-data";
 
 const WHATSAPP = "https://wa.me/595983826773";
@@ -49,8 +50,10 @@ export default function Header() {
             onMouseEnter={() => setServicesOpen(true)}
             onMouseLeave={() => setServicesOpen(false)}
           >
-            <button
+            <Button variant="ghost"
               type="button"
+              onClick={() => setServicesOpen(!servicesOpen)}
+              aria-expanded={servicesOpen}
               className="flex items-center gap-1 px-4 py-2 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
               Servicios
@@ -60,7 +63,7 @@ export default function Header() {
                   servicesOpen ? "rotate-180" : ""
                 }`}
               />
-            </button>
+            </Button>
             {servicesOpen && (
               <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-80">
                 <div className="rounded-2xl bg-card border border-border shadow-xl shadow-foreground/10 overflow-hidden">
@@ -116,13 +119,13 @@ export default function Header() {
           </a>
         </div>
 
-        <button
+        <Button variant="ghost"
           className="lg:hidden text-foreground"
           onClick={() => setOpen(!open)}
           aria-label="Menú"
         >
           {open ? <X size={26} /> : <Menu size={26} />}
-        </button>
+        </Button>
       </div>
 
       {open && (

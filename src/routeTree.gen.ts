@@ -9,45 +9,24 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ServiciosNotarialesRouteImport } from './routes/servicios-notariales'
-import { Route as ServiciosJuridicosRouteImport } from './routes/servicios-juridicos'
-import { Route as ServiciosContablesRouteImport } from './routes/servicios-contables'
-import { Route as InversionesInmobiliariasRouteImport } from './routes/inversiones-inmobiliarias'
-import { Route as FaqRouteImport } from './routes/faq'
-import { Route as DocumentacionPersonalRouteImport } from './routes/documentacion-personal'
-import { Route as DocumentacionEmpresarialRouteImport } from './routes/documentacion-empresarial'
-import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as DocumentacionEmpresarialRouteImport } from './routes/documentacion-empresarial'
+import { Route as DocumentacionPersonalRouteImport } from './routes/documentacion-personal'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as InversionesInmobiliariasRouteImport } from './routes/inversiones-inmobiliarias'
+import { Route as ServiciosContablesRouteImport } from './routes/servicios-contables'
+import { Route as ServiciosJuridicosRouteImport } from './routes/servicios-juridicos'
+import { Route as ServiciosNotarialesRouteImport } from './routes/servicios-notariales'
 
-const ServiciosNotarialesRoute = ServiciosNotarialesRouteImport.update({
-  id: '/servicios-notariales',
-  path: '/servicios-notariales',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServiciosJuridicosRoute = ServiciosJuridicosRouteImport.update({
-  id: '/servicios-juridicos',
-  path: '/servicios-juridicos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServiciosContablesRoute = ServiciosContablesRouteImport.update({
-  id: '/servicios-contables',
-  path: '/servicios-contables',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InversionesInmobiliariasRoute =
-  InversionesInmobiliariasRouteImport.update({
-    id: '/inversiones-inmobiliarias',
-    path: '/inversiones-inmobiliarias',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const FaqRoute = FaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DocumentacionPersonalRoute = DocumentacionPersonalRouteImport.update({
-  id: '/documentacion-personal',
-  path: '/documentacion-personal',
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocumentacionEmpresarialRoute =
@@ -56,14 +35,35 @@ const DocumentacionEmpresarialRoute =
     path: '/documentacion-empresarial',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ContactoRoute = ContactoRouteImport.update({
-  id: '/contacto',
-  path: '/contacto',
+const DocumentacionPersonalRoute = DocumentacionPersonalRouteImport.update({
+  id: '/documentacion-personal',
+  path: '/documentacion-personal',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InversionesInmobiliariasRoute =
+  InversionesInmobiliariasRouteImport.update({
+    id: '/inversiones-inmobiliarias',
+    path: '/inversiones-inmobiliarias',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServiciosContablesRoute = ServiciosContablesRouteImport.update({
+  id: '/servicios-contables',
+  path: '/servicios-contables',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiciosJuridicosRoute = ServiciosJuridicosRouteImport.update({
+  id: '/servicios-juridicos',
+  path: '/servicios-juridicos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiciosNotarialesRoute = ServiciosNotarialesRouteImport.update({
+  id: '/servicios-notariales',
+  path: '/servicios-notariales',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -151,53 +151,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/servicios-notariales': {
-      id: '/servicios-notariales'
-      path: '/servicios-notariales'
-      fullPath: '/servicios-notariales'
-      preLoaderRoute: typeof ServiciosNotarialesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/servicios-juridicos': {
-      id: '/servicios-juridicos'
-      path: '/servicios-juridicos'
-      fullPath: '/servicios-juridicos'
-      preLoaderRoute: typeof ServiciosJuridicosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/servicios-contables': {
-      id: '/servicios-contables'
-      path: '/servicios-contables'
-      fullPath: '/servicios-contables'
-      preLoaderRoute: typeof ServiciosContablesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/inversiones-inmobiliarias': {
-      id: '/inversiones-inmobiliarias'
-      path: '/inversiones-inmobiliarias'
-      fullPath: '/inversiones-inmobiliarias'
-      preLoaderRoute: typeof InversionesInmobiliariasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/faq': {
-      id: '/faq'
-      path: '/faq'
-      fullPath: '/faq'
-      preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/documentacion-personal': {
-      id: '/documentacion-personal'
-      path: '/documentacion-personal'
-      fullPath: '/documentacion-personal'
-      preLoaderRoute: typeof DocumentacionPersonalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/documentacion-empresarial': {
-      id: '/documentacion-empresarial'
-      path: '/documentacion-empresarial'
-      fullPath: '/documentacion-empresarial'
-      preLoaderRoute: typeof DocumentacionEmpresarialRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contacto': {
@@ -207,11 +165,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/documentacion-empresarial': {
+      id: '/documentacion-empresarial'
+      path: '/documentacion-empresarial'
+      fullPath: '/documentacion-empresarial'
+      preLoaderRoute: typeof DocumentacionEmpresarialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documentacion-personal': {
+      id: '/documentacion-personal'
+      path: '/documentacion-personal'
+      fullPath: '/documentacion-personal'
+      preLoaderRoute: typeof DocumentacionPersonalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inversiones-inmobiliarias': {
+      id: '/inversiones-inmobiliarias'
+      path: '/inversiones-inmobiliarias'
+      fullPath: '/inversiones-inmobiliarias'
+      preLoaderRoute: typeof InversionesInmobiliariasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios-contables': {
+      id: '/servicios-contables'
+      path: '/servicios-contables'
+      fullPath: '/servicios-contables'
+      preLoaderRoute: typeof ServiciosContablesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios-juridicos': {
+      id: '/servicios-juridicos'
+      path: '/servicios-juridicos'
+      fullPath: '/servicios-juridicos'
+      preLoaderRoute: typeof ServiciosJuridicosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios-notariales': {
+      id: '/servicios-notariales'
+      path: '/servicios-notariales'
+      fullPath: '/servicios-notariales'
+      preLoaderRoute: typeof ServiciosNotarialesRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

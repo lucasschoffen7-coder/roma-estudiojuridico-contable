@@ -8,6 +8,8 @@ export const Route = createFileRoute("/servicios-contables")({
   component: () => <ServiceDetailPage service={service} />,
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: `${service.title} – ROMA Estudio Jurídico-Contable` },
       { name: "description", content: service.longSubtitle },
       { property: "og:title", content: `${service.title} – ROMA` },
