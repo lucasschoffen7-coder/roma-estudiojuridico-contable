@@ -1,151 +1,306 @@
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, MessageCircle } from "lucide-react";
-import { services, type ServiceData } from "@/lib/services-data";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { services, type DetailBlock, type ServiceData } from "@/lib/services-data";
 
 const WHATSAPP = "https://wa.me/595983826773";
+const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
 
+/* Diseño de bloques por servicio:
+   A = libro contable · B = línea de tiempo · C = carpeta con pestañas · D = panel de cumplimiento */
+const LAYOUT: Record<string, "A" | "B" | "C" | "D"> = {
+  "servicios-contables": "A",
+  "servicios-juridicos": "B",
+  "servicios-notariales": "C",
+  "documentacion-personal": "B",
+  "documentacion-empresarial": "D",
+  "inversiones-inmobiliarias": "C",
+};
+
+const fade = (i = 0) => ({
+  initial: { opacity: 0, y: 26 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-60px" },
+  transition: { duration: 0.8, delay: i * 0.08, ease: [0.2, 0.7, 0.2, 1] as [number, number, number, number] },
+});
+
+/* ---------- A · Libro contable ---------- */
+function LayoutA({ blocks }: { blocks: DetailBlock[] }) {
+  return (
+    <div className="rm-la">
+      {blocks.map((b, i) => (
+        <motion.div key={b.title} className="rm-lrow" {...fade(i)}>
+          <div>
+            <span className="rm-bn">{ROMAN[i]}.</span>
+            <h3 className="rm-bt">{b.title}</h3>
+            <p className="rm-bp">{b.description}</p>
+          </div>
+          {b.items && (
+            <ul className="rm-led">
+              {b.items.map((it) => (
+                <li key={it}>
+                  {it}
+                  <i />
+                  <Check className="rm-ck" strokeWidth={2.4} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+/* ---------- B · Línea de tiempo ---------- */
+function Step({ b, i }: { b: DetailBlock; i: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-20% 0px -20% 0px" });
+  return (
+    <motion.div ref={ref} className={`rm-st ${inView ? "in" : ""}`} {...fade(0)}>
+      <div className="rm-dot">{ROMAN[i]}</div>
+      <div className="rm-cd">
+        <h3 className="rm-bt">{b.title}</h3>
+        <p className="rm-bp">{b.description}</p>
+        {b.items && (
+          <ul className="rm-chl">
+            {b.items.map((it) => (
+              <li key={it}>
+                <Check className="rm-ck" strokeWidth={2.4} />
+                {it}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
+function LayoutB({ blocks }: { blocks: DetailBlock[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const f = () => {
+      const r = el.getBoundingClientRect();
+      const p = Math.max(0, Math.min(r.height - 16, window.innerHeight * 0.6 - r.top));
+      el.style.setProperty("--p", `${p}px`);
+    };
+    f();
+    window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
+  return (
+    <div className="rm-tl" ref={ref}>
+      {blocks.map((b, i) => (
+        <Step key={b.title} b={b} i={i} />
+      ))}
+    </div>
+  );
+}
+
+/* ---------- C · Carpeta con pestañas ---------- */
+function LayoutC({ blocks }: { blocks: DetailBlock[] }) {
+  const [tab, setTab] = useState(0);
+  const b = blocks[tab];
+  return (
+    <motion.div {...fade(0)}>
+      <div className="rm-dt" role="tablist" style={{ gridTemplateColumns: `repeat(${blocks.length}, 1fr)` }}>
+        {blocks.map((x, i) => (
+          <button
+            key={x.title}
+            type="button"
+            role="tab"
+            aria-selected={tab === i}
+            className="rm-dtb"
+            onClick={() => setTab(i)}
+          >
+            <span>{ROMAN[i]}</span>
+            {x.title}
+          </button>
+        ))}
+      </div>
+      <div className={`rm-dp ${b.items ? "" : "one"}`} key={tab}>
+        <div>
+          <h3 className="rm-bt">{b.title}</h3>
+          <p className="rm-bp">{b.description}</p>
+        </div>
+        {b.items && (
+          <ul>
+            {b.items.map((it) => (
+              <li key={it}>
+                <Check className="rm-ck" strokeWidth={2.4} />
+                {it}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
+/* ---------- D · Panel de cumplimiento ---------- */
+function PanelCard({ b, i }: { b: DetailBlock; i: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [done, setDone] = useState(0);
+  const n = b.items?.length ?? 0;
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !n) return;
+    const timers: number[] = [];
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          io.disconnect();
+          for (let k = 1; k <= n; k++) {
+            timers.push(window.setTimeout(() => setDone(k), 500 + (k - 1) * 420));
+          }
+        }
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      timers.forEach(clearTimeout);
+    };
+  }, [n]);
+
+  return (
+    <motion.div {...fade(i)}>
+      <div className="rm-dc" ref={ref}>
+        <div className="rm-top">
+          <div className="rm-ring">
+            <svg viewBox="0 0 72 72">
+              <circle cx="36" cy="36" r="30" />
+              <circle
+                className="pr"
+                cx="36"
+                cy="36"
+                r="30"
+                style={{ strokeDashoffset: 188.5 * (1 - (n ? done / n : 0)) }}
+              />
+            </svg>
+            <span className="rm-cnt">
+              {done}/{n}
+            </span>
+          </div>
+          <span className="rm-bn" style={{ margin: 0 }}>
+            {ROMAN[i]}.
+          </span>
+        </div>
+        <h3 className="rm-bt" style={{ fontSize: "clamp(26px,2.6vw,34px)" }}>
+          {b.title}
+        </h3>
+        <p className="rm-bp">{b.description}</p>
+        {b.items && (
+          <ul className="rm-tk">
+            {b.items.map((it, k) => (
+              <li key={it} className={k < done ? "on" : ""}>
+                <span className="rm-bx">
+                  <svg viewBox="0 0 16 16">
+                    <path d="M3 8.5l3 3 7-7" />
+                  </svg>
+                </span>
+                {it}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
+function LayoutD({ blocks }: { blocks: DetailBlock[] }) {
+  return (
+    <div>
+      <p className="rm-pl">Panel de cumplimiento</p>
+      <div className="rm-dg" style={{ gridTemplateColumns: `repeat(${Math.min(blocks.length, 3)}, 1fr)` }}>
+        {blocks.map((b, i) => (
+          <PanelCard key={b.title} b={b} i={i} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Página ---------- */
 export default function ServiceDetailPage({ service }: { service: ServiceData }) {
   const Icon = service.icon;
+  const idx = services.findIndex((s) => s.slug === service.slug);
   const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
+  const layout = LAYOUT[service.slug] ?? "A";
+  const glyph = useRef<SVGSVGElement>(null);
+
+  const words = service.title.split(" ");
+  const last = words.pop();
+
+  const onMove = (e: React.MouseEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * -24 + 12;
+    const y = ((e.clientY - r.top) / r.height) * -24 + 12;
+    if (glyph.current) glyph.current.style.transform = `translate(${x}px,${y}px)`;
+  };
 
   return (
     <article>
-      {/* HERO */}
-      <section className="relative bg-secondary pt-36 md:pt-44 pb-24 md:pb-32 px-6 overflow-hidden">
-        <div
-          className="absolute right-[-60px] top-1/2 -translate-y-1/2 text-primary/[0.06] pointer-events-none hidden md:block"
-          aria-hidden="true"
-        >
-          <Icon size={420} strokeWidth={1} />
-        </div>
-
-
-        <div className="relative max-w-6xl mx-auto">
+      <section className="rm-dh" onMouseMove={onMove}>
+        <Icon ref={glyph} className="rm-glyph" strokeWidth={0.6} aria-hidden="true" />
+        <div className="rm-w" style={{ position: "relative" }}>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="mb-8 flex items-center gap-3 text-sm text-muted-foreground"
+            className="rm-crumb"
           >
-            <Link to="/" className="hover:text-primary transition-colors">
-              Inicio
-            </Link>
+            <Link to="/">Inicio</Link>
             <span>/</span>
-            <Link
-              to="/"
-              hash="servicios"
-              className="hover:text-primary transition-colors"
-            >
+            <Link to="/" hash="servicios">
               Servicios
             </Link>
             <span>/</span>
-            <span className="text-muted-foreground">{service.title}</span>
+            <b>{service.title}</b>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="max-w-4xl"
-          >
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/15 border border-primary/30 text-primary mb-8">
-              <Icon size={30} strokeWidth={2} />
-            </div>
-            <h1 className="font-serif text-foreground text-5xl md:text-7xl tracking-normal leading-[1.05] mb-6">
-              {service.title}
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}>
+            <p className="rm-eyebrow">
+              Servicio {String(idx + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
+            </p>
+            <h1 className="rm-h1">
+              {words.join(" ")} <em>{last}</em>
             </h1>
-            <p className="text-primary text-base md:text-lg tracking-wide mb-6">
-              {service.longSubtitle}
-            </p>
-            <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-3xl">
-              {service.intro}
-            </p>
-
-            <div className="mt-10 flex flex-col sm:flex-row gap-4">
-              <a
-                href={WHATSAPP}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-semibold hover:bg-primary transition-colors"
-              >
-                <MessageCircle size={18} />
-                Consultar por WhatsApp
+            <p className="rm-sub">{service.longSubtitle}</p>
+            <p className="rm-intro">{service.intro}</p>
+            <div className="rm-cta2">
+              <a href={WHATSAPP} target="_blank" rel="noreferrer" className="rm-btn rm-btn-p">
+                Consultar por WhatsApp <ArrowRight size={16} />
               </a>
-              <Link
-                to="/"
-                hash="servicios"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-border text-foreground hover:border-primary hover:text-primary transition-colors"
-              >
-                <ArrowLeft size={18} />
-                Volver a servicios
+              <Link to="/" hash="servicios" className="rm-btn rm-btn-s">
+                <ArrowLeft size={16} /> Volver a servicios
               </Link>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* CONTENT BLOCKS */}
-      <section className="bg-secondary text-foreground py-24 md:py-32 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-            {service.blocks.map((b, i) => (
-              <motion.div
-                key={b.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.7, delay: i * 0.08 }}
-                whileHover={{ y: -4 }}
-                className="rounded-3xl p-8 md:p-10 bg-card border border-foreground/10 hover:border-primary shadow-sm hover:shadow-xl transition-all"
-              >
-                <div className="flex items-center gap-3 mb-5">
-                  <span className="text-primary font-serif text-sm tracking-[0.2em]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="h-px w-10 bg-primary/40" />
-                </div>
-                <h3 className="font-serif text-2xl md:text-[1.7rem] tracking-normal mb-4 leading-snug">
-                  {b.title}
-                </h3>
-                <p className="text-[15px] leading-relaxed text-foreground/75 mb-6">
-                  {b.description}
-                </p>
-                {b.items && b.items.length > 0 && (
-                  <ul className="space-y-3">
-                    {b.items.map((it) => (
-                      <li key={it} className="flex items-start gap-3 text-[14px]">
-                        <span className="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-secondary text-primary shrink-0">
-                          <Check size={12} strokeWidth={3} />
-                        </span>
-                        <span className="text-foreground/85">{it}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </motion.div>
-            ))}
-          </div>
+      <section className="rm-blocks">
+        <div className="rm-w">
+          {layout === "A" && <LayoutA blocks={service.blocks} />}
+          {layout === "B" && <LayoutB blocks={service.blocks} />}
+          {layout === "C" && <LayoutC blocks={service.blocks} />}
+          {layout === "D" && <LayoutD blocks={service.blocks} />}
 
           {service.footerItems && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className="mt-12 rounded-3xl p-8 md:p-10 bg-secondary text-foreground"
-            >
-              <p className="text-primary tracking-[0.2em] text-xs uppercase mb-4">
-                {service.footerItems.label}
-              </p>
-              <div className="flex flex-wrap gap-3">
+            <motion.div {...fade(0)} className="rm-foot">
+              <p>{service.footerItems.label}</p>
+              <div>
                 {service.footerItems.values.map((v) => (
-                  <span
-                    key={v}
-                    className="px-4 py-2 rounded-full text-sm border border-border text-muted-foreground"
-                  >
-                    {v}
-                  </span>
+                  <span key={v}>{v}</span>
                 ))}
               </div>
             </motion.div>
@@ -153,81 +308,40 @@ export default function ServiceDetailPage({ service }: { service: ServiceData })
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="relative bg-secondary py-20 md:py-28 px-6 overflow-hidden">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="relative max-w-3xl mx-auto text-center"
-        >
-          <h2 className="font-serif text-foreground text-3xl md:text-5xl tracking-normal mb-5">
-            ¿Querés avanzar con este servicio?
-          </h2>
-          <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8">
-            Conversemos para evaluar tu caso y brindarte una orientación clara
-            y profesional.
-          </p>
-          <a
-            href={WHATSAPP}
-            target="_blank"
-            rel="noreferrer"
-            className="group inline-flex items-center gap-2 bg-primary text-primary-foreground rounded-full px-8 py-4 font-semibold hover:bg-primary transition-colors"
-          >
-            Consultar por WhatsApp
-            <ArrowRight
-              size={18}
-              className="transition-transform group-hover:translate-x-1"
-            />
-          </a>
-        </motion.div>
+      <section className="rm-endwrap">
+        <div className="rm-w">
+          <motion.div {...fade(0)} className="rm-end">
+            <div>
+              <h2>¿Querés avanzar con este servicio?</h2>
+              <p>Conversemos para evaluar tu caso y brindarte una orientación clara y profesional.</p>
+            </div>
+            <a href={WHATSAPP} target="_blank" rel="noreferrer" className="rm-btn rm-btn-p">
+              Consultar por WhatsApp <ArrowRight size={16} />
+            </a>
+          </motion.div>
+        </div>
       </section>
 
-      {/* OTHER SERVICES */}
-      <section className="bg-background py-20 md:py-28 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
+      <section className="rm-os">
+        <div className="rm-w">
+          <div className="rm-oshd">
             <div>
-              <p className="text-primary tracking-[0.25em] text-xs uppercase mb-3">
-                Otros servicios
-              </p>
-              <h2 className="font-serif text-foreground text-3xl md:text-4xl tracking-normal">
-                Explorá nuestras áreas
+              <p className="rm-eyebrow">Otros servicios</p>
+              <h2 className="rm-h2" style={{ fontSize: "clamp(34px,4vw,52px)", margin: "16px 0 0" }}>
+                Explorá nuestras <em>áreas</em>
               </h2>
             </div>
-            <Link
-              to="/"
-              hash="servicios"
-              className="text-sm text-primary hover:underline inline-flex items-center gap-2"
-            >
-              Ver todos los servicios
-              <ArrowRight size={14} />
+            <Link to="/" hash="servicios" className="rm-cta" style={{ marginTop: 0 }}>
+              Ver todos los servicios <ArrowRight size={16} />
             </Link>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="rm-osg">
             {others.map((o) => (
-              <Link
-                key={o.slug}
-                to={o.path}
-                className="group rounded-3xl p-7 bg-card border border-border hover:border-primary/40 transition-all"
-              >
-                <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-primary/10 text-primary border border-primary/20 mb-5 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                  <o.icon size={20} strokeWidth={2.2} />
-                </div>
-                <h3 className="text-foreground font-medium text-lg tracking-normal mb-2">
-                  {o.title}
-                </h3>
-                <p className="text-muted-foreground text-[14px] leading-relaxed line-clamp-3">
-                  {o.shortDescription}
-                </p>
-                <span className="inline-flex items-center gap-2 mt-5 text-primary text-sm font-medium">
-                  Ver más
-                  <ArrowRight
-                    size={14}
-                    className="transition-transform group-hover:translate-x-1"
-                  />
+              <Link key={o.slug} to={o.path} className="rm-osc">
+                <h3>{o.title}</h3>
+                <p>{o.shortDescription}</p>
+                <span>
+                  Ver más <ArrowRight size={14} />
                 </span>
               </Link>
             ))}

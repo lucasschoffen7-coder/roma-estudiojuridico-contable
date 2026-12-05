@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
-import { Quote, Star } from "lucide-react";
+import { useState, type MouseEvent } from "react";
+import { Star } from "lucide-react";
 
 interface Testimonial {
   name: string;
@@ -30,75 +30,83 @@ const testimonials: Testimonial[] = [
 ];
 
 export default function TestimonialsSection() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const state = paused ? "paused" : "running";
+
+  const spot = (e: MouseEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
+  };
+
   return (
-    <section
-      id="testimonios"
-      className="bg-background py-24 md:py-32 px-6 relative overflow-hidden border-t border-border"
-    >
-
-      <div className="relative max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center max-w-3xl mx-auto mb-16"
-        >
-          <p className="inline-flex items-center gap-2 text-primary tracking-[0.25em] text-xs uppercase mb-5">
-            <Quote size={14} />
-            Testimonios
-          </p>
-          <h2 className="font-serif text-foreground text-4xl md:text-6xl tracking-normal mb-6">
-            La confianza de quienes nos eligen
+    <section id="testimonios" className="rm-tm">
+      <div className="rm-w">
+        <div>
+          <p className="rm-eyebrow">Testimonios</p>
+          <h2 className="rm-h2">
+            La confianza de quienes <em>nos eligen</em>
           </h2>
-          <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
-            Empresas, emprendedores y particulares respaldan nuestro trabajo con
-            su experiencia y resultados concretos.
+          <p className="rm-lead">
+            Empresas, emprendedores y particulares respaldan nuestro trabajo con su experiencia y resultados concretos.
           </p>
-        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div
+            className="rm-tabs"
+            role="tablist"
+            aria-label="Testimonios"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+          >
+            {testimonials.map((t, i) => (
+              <button
+                key={t.name}
+                type="button"
+                role="tab"
+                aria-selected={active === i}
+                className="rm-tab"
+                onClick={() => setActive(i)}
+              >
+                <span className="rm-mono">{t.initials}</span>
+                <span>
+                  <span className="rm-nm">{t.name}</span>
+                  <span className="rm-rl">{t.role}</span>
+                </span>
+                <span
+                  className="rm-bar"
+                  style={{ animationPlayState: state }}
+                  onAnimationEnd={() => active === i && setActive((i + 1) % testimonials.length)}
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div
+          className="rm-stage"
+          onMouseMove={spot}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          <div className="rm-qm" aria-hidden="true">
+            “
+          </div>
           {testimonials.map((t, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.7, delay: i * 0.1 }}
-              whileHover={{ y: -6 }}
-              className="group relative rounded-3xl p-8 bg-card/80 border border-border hover:border-primary/40 transition-all flex flex-col"
-            >
-              <Quote
-                size={32}
-                className="text-primary/30 mb-4"
-                strokeWidth={1.5}
-              />
-              <p className="text-muted-foreground text-[15px] leading-relaxed mb-6 flex-1">
-                “{t.text}”
-              </p>
-              <div className="flex items-center gap-3 pt-5 border-t border-border">
-                <div className="w-11 h-11 rounded-full flex items-center justify-center bg-gradient-to-br from-muted to-card border border-primary/20 shrink-0">
-                  <span className="font-serif text-sm text-primary tracking-wider">
-                    {t.initials}
-                  </span>
-                </div>
-                <div className="min-w-0">
-                  <p className="text-foreground text-sm font-medium leading-tight">
-                    {t.name}
-                  </p>
-                  <p className="text-muted-foreground text-xs mt-0.5">{t.role}</p>
-                </div>
-                <div className="ml-auto flex gap-0.5">
-                  {Array.from({ length: 5 }).map((_, idx) => (
-                    <Star
-                      key={idx}
-                      size={12}
-                      className="fill-primary text-primary"
-                    />
+            <figure key={t.name} className={`rm-q ${active === i ? "on" : ""}`} aria-hidden={active !== i}>
+              <blockquote>{t.text}</blockquote>
+              <figcaption className="rm-pie">
+                <span>
+                  <b>{t.name}</b>
+                  {t.role}
+                </span>
+                <span className="rm-stars" aria-label="5 estrellas">
+                  {Array.from({ length: 5 }).map((_, k) => (
+                    <Star key={k} size={16} className="fill-current" />
                   ))}
-                </div>
-              </div>
-            </motion.div>
+                </span>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>

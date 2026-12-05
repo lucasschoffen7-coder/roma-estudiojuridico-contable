@@ -1,102 +1,116 @@
 import { motion } from "framer-motion";
-import {
-  Layers,
-  ShieldCheck,
-  Compass,
-  UserCheck,
-  Sparkles,
-  type LucideIcon,
-} from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import type { MouseEvent } from "react";
 
 interface Reason {
   title: string;
   description: string;
-  icon: LucideIcon;
+  span: string;
+  roman: string;
+  chips?: string[];
 }
 
 const reasons: Reason[] = [
   {
     title: "Enfoque integral",
-    description:
-      "Integramos asesoría jurídica, contable, notarial y empresarial en un solo lugar.",
-    icon: Layers,
+    description: "Integramos asesoría jurídica, contable, notarial y empresarial en un solo lugar.",
+    span: "rm-s7",
+    roman: "I",
+    chips: ["Jurídico", "Contable", "Notarial", "Empresarial"],
   },
   {
     title: "Seguridad jurídica real",
-    description:
-      "Cada documento, trámite o inversión es analizado con criterio técnico y enfoque preventivo.",
-    icon: ShieldCheck,
+    description: "Cada documento, trámite o inversión es analizado con criterio técnico y enfoque preventivo.",
+    span: "rm-s5",
+    roman: "II",
   },
   {
     title: "Estrategia, no improvisación",
-    description:
-      "Diseñamos planes estructurados para actuar con claridad desde el inicio.",
-    icon: Compass,
+    description: "Diseñamos planes estructurados para actuar con claridad desde el inicio.",
+    span: "rm-s4",
+    roman: "III",
   },
   {
     title: "Atención personalizada",
-    description:
-      "Cada cliente recibe una orientación adaptada a su realidad específica.",
-    icon: UserCheck,
+    description: "Cada cliente recibe una orientación adaptada a su realidad específica.",
+    span: "rm-s4",
+    roman: "IV",
   },
   {
     title: "Transparencia y claridad",
-    description:
-      "Explicamos cada etapa de forma clara para que tomes decisiones con seguridad.",
-    icon: Sparkles,
+    description: "Explicamos cada etapa de forma clara para que tomes decisiones con seguridad.",
+    span: "rm-s4",
+    roman: "V",
   },
 ];
 
+const spot = (e: MouseEvent<HTMLElement>) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
+};
+
 export default function WhyChooseUs() {
   return (
-    <section
-      id="nosotros"
-      className="bg-background py-24 md:py-32 px-6 relative overflow-hidden"
-    >
-
-      <div className="relative max-w-6xl mx-auto">
+    <section id="nosotros" className="rm-why">
+      <div className="rm-w">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="rm-whyhd"
         >
-          <p className="text-primary tracking-[0.25em] text-xs uppercase mb-5">
-            Nuestro compromiso
-          </p>
-          <h2 className="font-serif text-foreground text-4xl md:text-6xl tracking-normal mb-6">
-            ¿Por qué elegir ROMA?
-          </h2>
-          <p className="text-muted-foreground text-base md:text-lg leading-relaxed">
-            Porque entendemos que detrás de cada trámite, empresa o inversión
-            existen decisiones importantes. Nuestro compromiso es brindar
-            respaldo profesional, claridad y seguridad en cada paso.
+          <div>
+            <p className="rm-eyebrow">Nuestro compromiso</p>
+            <h2 className="rm-h2">
+              ¿Por qué elegir <em>ROMA?</em>
+            </h2>
+          </div>
+          <p className="rm-lead">
+            Porque entendemos que detrás de cada trámite, empresa o inversión existen decisiones importantes. Nuestro compromiso es brindar respaldo profesional, claridad y seguridad en cada paso.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="rm-grid">
           {reasons.map((r, i) => (
             <motion.div
               key={r.title}
-              initial={{ opacity: 0, y: 24 }}
+              className={r.span}
+              initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.7, delay: i * 0.08 }}
-              whileHover={{ y: -6 }}
-              className="group rounded-3xl p-8 bg-card/80 border border-border hover:border-primary/40 transition-all"
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.9, delay: i * 0.1, ease: [0.2, 0.7, 0.2, 1] }}
             >
-              <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-primary/10 text-primary border border-primary/20 mb-5 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                <r.icon size={24} strokeWidth={2.2} />
-              </div>
-              <h3 className="text-foreground font-serif text-2xl tracking-normal mb-3">
-                {r.title}
-              </h3>
-              <p className="text-muted-foreground text-[15px] leading-relaxed">
-                {r.description}
-              </p>
+              <article className={`rm-card ${i === 0 ? "rm-dark" : ""}`} onMouseMove={spot}>
+                <div className="rm-roman">{r.roman}</div>
+                <div className="rm-cbody">
+                  <h3>{r.title}</h3>
+                  <p>{r.description}</p>
+                  {r.chips && (
+                    <div className="rm-chips">
+                      {r.chips.map((c) => (
+                        <span key={c}>{c}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </article>
             </motion.div>
           ))}
+        </div>
+
+        <div className="rm-closing">
+          <p>¿Tiene un caso en mente? Conversemos sin compromiso.</p>
+          <div className="rm-btns">
+            <Link to="/contacto" className="rm-btn rm-btn-p">
+              Contactar ahora <ArrowRight size={16} />
+            </Link>
+            <Link to="/" hash="servicios" className="rm-btn rm-btn-d">
+              Ver servicios
+            </Link>
+          </div>
         </div>
       </div>
     </section>
