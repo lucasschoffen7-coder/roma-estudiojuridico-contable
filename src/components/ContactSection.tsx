@@ -1,10 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Send } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const WHATSAPP_NUMBER = "595983826773";
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
-const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Av.+Santa+Rosa+de+Lima+Paraguay";
+const MAPS_URL = "https://www.google.com/maps/dir/?api=1&destination=-25.8172441,-54.9039144";
 
 const SERVICE_OPTIONS = [
   "Servicios Contables",
@@ -107,16 +108,32 @@ export default function ContactSection() {
         </motion.div>
 
         <div className="rm-cgrid">
-          <motion.div {...rise}>
-            <div className="rm-photo">
+          <motion.div {...rise} className="rm-map">
+            <iframe
+              title="Ubicación de ROMA en Santa Rosa del Monday"
+              src="https://www.google.com/maps?q=-25.8172441,-54.9039144&z=17&output=embed"
+              loading="lazy"
+              className="rm-map-frame"
+            />
+            <div className="rm-map-copy">
+              <p className="rm-eyebrow">NUESTRA UBICACIÓN</p>
+              <h3>Te esperamos en Av. Santa Rosa de Lima</h3>
+              <p className="rm-map-address">Santa Rosa del Monday, Alto Paraná</p>
+              <Button asChild className="rm-btn rm-btn-d rm-map-directions">
+                <a href={MAPS_URL} target="_blank" rel="noreferrer">Cómo llegar →</a>
+              </Button>
+            </div>
+          </motion.div>
+
+          <motion.div {...rise} className="rm-photo">
               <img src="/assets/roma-fachada.jpg" alt="Fachada del local de ROMA – Estudio Jurídico-Contable" loading="lazy" />
               <div>
                 <small>Nuestra oficina</small>
                 <b>Av. Santa Rosa de Lima</b>
               </div>
-            </div>
+          </motion.div>
 
-            <div className="rm-dir">
+          <motion.div {...rise} className="rm-dir">
               <a className="rm-r" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                 <small>WhatsApp</small>
                 <b>+595 983 826773</b>
@@ -140,11 +157,6 @@ export default function ContactSection() {
                 <b>@romaestudiojuridicocontable</b>
                 <em>Abrir ↗</em>
               </a>
-              <a className="rm-r" href={MAPS_URL} target="_blank" rel="noreferrer">
-                <small>Ubicación</small>
-                <b>Av. Santa Rosa de Lima</b>
-                <em>Ver mapa ↗</em>
-              </a>
               <div className="rm-r rm-hr">
                 <small>Horario</small>
                 <span />
@@ -162,7 +174,6 @@ export default function ContactSection() {
                   ))}
                 </ul>
               </div>
-            </div>
           </motion.div>
 
           <motion.form {...rise} onSubmit={handleSubmit} className="rm-form">
