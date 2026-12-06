@@ -1,7 +1,7 @@
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import type { MouseEvent } from "react";
 
 interface Reason {
   title: string;
@@ -52,6 +52,29 @@ const spot = (e: MouseEvent<HTMLElement>) => {
 };
 
 export default function WhyChooseUs() {
+  const [activeRoman, setActiveRoman] = useState<string | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!window.matchMedia("(hover: none)").matches) return;
+    const grid = gridRef.current;
+    if (!grid) return;
+    const cards = grid.querySelectorAll<HTMLElement>(".rm-card");
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const roman = entry.target.getAttribute("data-roman");
+            if (roman) setActiveRoman(roman);
+          }
+        }
+      },
+      { rootMargin: "-40% 0px -40% 0px" },
+    );
+    cards.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section id="nosotros" className="rm-why">
       <div className="rm-w">
@@ -73,7 +96,7 @@ export default function WhyChooseUs() {
           </p>
         </motion.div>
 
-        <div className="rm-grid">
+        <div className="rm-grid" ref={gridRef}>
           {reasons.map((r, i) => (
             <motion.div
               key={r.title}
@@ -83,7 +106,11 @@ export default function WhyChooseUs() {
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.9, delay: i * 0.1, ease: [0.2, 0.7, 0.2, 1] }}
             >
-              <article className={`rm-card ${i === 0 ? "rm-dark" : ""}`} onMouseMove={spot}>
+              <article
+                data-roman={r.roman}
+                className={`rm-card ${i === 0 ? "rm-dark" : ""}${activeRoman === r.roman ? " is-active" : ""}`}
+                onMouseMove={spot}
+              >
                 <div className="rm-roman">{r.roman}</div>
                 <div className="rm-cbody">
                   <h3>{r.title}</h3>

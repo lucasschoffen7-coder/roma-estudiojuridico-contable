@@ -34,6 +34,13 @@ export default function TestimonialsSection() {
   const [paused, setPaused] = useState(false);
   const state = paused ? "paused" : "running";
 
+  const onEnter = () => {
+    if (window.matchMedia("(hover: hover)").matches) setPaused(true);
+  };
+  const onLeave = () => {
+    if (window.matchMedia("(hover: hover)").matches) setPaused(false);
+  };
+
   const spot = (e: MouseEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
@@ -56,8 +63,8 @@ export default function TestimonialsSection() {
             className="rm-tabs"
             role="tablist"
             aria-label="Testimonios"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
+            onMouseEnter={onEnter}
+            onMouseLeave={onLeave}
           >
             {testimonials.map((t, i) => (
               <button
@@ -86,8 +93,8 @@ export default function TestimonialsSection() {
         <div
           className="rm-stage"
           onMouseMove={spot}
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          onMouseEnter={onEnter}
+          onMouseLeave={onLeave}
         >
           <div className="rm-qm" aria-hidden="true">
             “

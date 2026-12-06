@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -13,6 +14,29 @@ const TAGS: Record<string, string[]> = {
 };
 
 export default function ServicesOverview() {
+  const [activeSlug, setActiveSlug] = useState<string | null>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    if (!window.matchMedia("(hover: none)").matches) return;
+    const list = listRef.current;
+    if (!list) return;
+    const items = list.querySelectorAll<HTMLElement>(".rm-item");
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const slug = entry.target.getAttribute("data-slug");
+            if (slug) setActiveSlug(slug);
+          }
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    items.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section id="servicios" className="rm-svc">
       <div className="rm-w">
@@ -29,7 +53,7 @@ export default function ServicesOverview() {
           </Link>
         </div>
 
-        <ul className="rm-list">
+        <ul className="rm-list" ref={listRef}>
           {services.map((s, i) => (
             <motion.li
               key={s.slug}
@@ -38,7 +62,11 @@ export default function ServicesOverview() {
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.8, delay: i * 0.07, ease: [0.2, 0.7, 0.2, 1] }}
             >
-              <Link to={s.path} className="rm-item">
+              <Link
+                to={s.path}
+                data-slug={s.slug}
+                className={`rm-item${activeSlug === s.slug ? " is-active" : ""}`}
+              >
                 <div className="rm-row">
                   <span className="rm-num">{String(i + 1).padStart(2, "0")}</span>
                   <div>
