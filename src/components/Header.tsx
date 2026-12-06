@@ -1,3 +1,4 @@
+import romaLogo from "@/assets/roma-logo-transparent.png.asset.json";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X, ChevronDown } from "lucide-react";
@@ -29,7 +30,7 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3">
           <img
-            src="/assets/roma-logo.png"
+            src={romaLogo.url}
             alt="ROMA Estudio Jurídico-Contable"
             className="h-12 w-auto object-contain"
           />

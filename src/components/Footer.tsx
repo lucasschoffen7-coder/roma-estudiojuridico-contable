@@ -1,3 +1,4 @@
+import romaLogo from "@/assets/roma-logo-transparent.png.asset.json";
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -31,8 +32,8 @@ export default function Footer() {
         <div className="rm-fgrid">
           <motion.div {...rise} transition={{ duration: 0.8 }}>
             <div className="rm-brand">
-              <div className="rm-mk">
-                <img src="/assets/roma-logo.png" alt="ROMA Estudio Jurídico-Contable" />
+              <div className="rm-mk" style={{ background: "transparent", padding: 0 }}>
+                <img src={romaLogo.url} alt="ROMA Estudio Jurídico-Contable" className="invert" />
               </div>
               <div>
                 <div className="rm-bname">ROMA</div>

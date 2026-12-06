@@ -1,3 +1,4 @@
+import romaLogo from "@/assets/roma-logo-transparent.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -97,6 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "stylesheet", href: appCss },
       {
         rel: "stylesheet",
@@ -113,7 +115,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           description:
             "Asesoría integral jurídica, contable, notarial, documental e inmobiliaria en Paraguay.",
           url: "/",
-          logo: "/assets/roma-logo.png",
+          logo: romaLogo.url,
           telephone: ["+595983826773", "+595983226146", "+595983640031"],
           email: "roma_estudiojuridico@hotmail.com",
           address: {

@@ -1,3 +1,4 @@
+import romaLogo from "@/assets/roma-logo-transparent.png.asset.json";
 import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Instagram, MessageCircle, Scale, FileCheck2, Building2 } from "lucide-react";
@@ -31,7 +32,7 @@ export default function Hero() {
         <div className="cover-bottom relative z-20 flex items-end justify-between gap-6">
           <div className="flex gap-4 items-center">
             <div className="relative shrink-0">
-              <img src="/assets/roma-logo.png" alt="ROMA" width={80} height={80} className="w-20 h-20 object-contain rounded-lg bg-card p-2" />
+              <img src={romaLogo.url} alt="ROMA" width={80} height={80} className="w-20 h-20 object-contain" />
               <Button asChild variant="secondary" size="icon" className="absolute -top-2 -right-2 rounded-full h-7 w-7 bg-card"><Link to="/contacto" aria-label="Conocer ROMA"><ArrowUpRight /></Link></Button>
             </div>
             <div><p className="text-sm uppercase font-medium">PROTEGEMOS CADA<br /><span className="text-muted-foreground">DECISIÓN QUE TOMÁS</span></p><Button asChild variant="link" className="px-0 text-xs text-foreground h-auto mt-3 underline"><a href={WHATSAPP} target="_blank" rel="noreferrer">COMENZAR AHORA</a></Button></div>
